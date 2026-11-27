@@ -13,6 +13,7 @@ import type {
   GigItem,
   GigPackage,
   LedgerEntry,
+  LedgerEntryStatus,
   MetricSeriesPoint,
   NotificationItem,
   OrderItem,
@@ -72,14 +73,21 @@ interface Palette {
   accent: string;
 }
 
+/*
+ * Generated artwork stays inside the product palette: every ramp starts on the
+ * warm graphite canvas and lands on one of the five signal hues (periwinkle,
+ * marigold, jade, coral, azure) or a deepened variant of two of them. The SVG
+ * label always renders in the ramp's `ink`, which is measured at 8:1 or better
+ * against its mid stop.
+ */
 const CATEGORY_PALETTE: Record<GigCategory, Palette> = {
-  'Graphics & Design': { from: '#0f172a', via: '#312e81', to: '#7c3aed', ink: '#e9d5ff', accent: '#c4b5fd' },
-  'Digital Marketing': { from: '#052e16', via: '#065f46', to: '#10b981', ink: '#d1fae5', accent: '#6ee7b7' },
-  'Writing & Translation': { from: '#1c1917', via: '#78350f', to: '#d97706', ink: '#fef3c7', accent: '#fcd34d' },
-  'Video & Animation': { from: '#170f2e', via: '#5b21b6', to: '#a855f7', ink: '#f3e8ff', accent: '#e9d5ff' },
-  'Music & Audio': { from: '#111827', via: '#1e3a8a', to: '#38bdf8', ink: '#e0f2fe', accent: '#7dd3fc' },
-  'Programming & Tech': { from: '#0c0a09', via: '#1c1917', to: '#ea580c', ink: '#ffedd5', accent: '#fdba74' },
-  'AI Services': { from: '#020617', via: '#4c1d95', to: '#c026d3', ink: '#fae8ff', accent: '#f0abfc' },
+  'Graphics & Design': { from: '#14131c', via: '#2b2b55', to: '#7e8df6', ink: '#e6e9ff', accent: '#c6ccff' },
+  'Digital Marketing': { from: '#151310', via: '#3d2a14', to: '#d9a24a', ink: '#fbecd4', accent: '#f6d6a1' },
+  'Writing & Translation': { from: '#101413', via: '#1e3a32', to: '#2fa97b', ink: '#d9f4e9', accent: '#a9e6cc' },
+  'Video & Animation': { from: '#161114', via: '#43202a', to: '#d9535c', ink: '#fbdddd', accent: '#f8bfc0' },
+  'Music & Audio': { from: '#101418', via: '#183a4c', to: '#4e9bda', ink: '#d8ecfb', accent: '#bfdff8' },
+  'Programming & Tech': { from: '#121119', via: '#2f2a52', to: '#a98bf6', ink: '#ede6ff', accent: '#cbb8fb' },
+  'AI Services': { from: '#0f1414', via: '#16413f', to: '#3fbfc0', ink: '#d6f3f3', accent: '#9fe3e3' },
 };
 
 function buildThumbnail(label: string, glyph: string, palette: Palette, variant: number): string {
@@ -122,7 +130,7 @@ function buildAvatar(initials: string, from: string, to: string): string {
         </linearGradient>
       </defs>
       <rect width="96" height="96" rx="48" fill="url(#a)"/>
-      <text x="48" y="60" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="34" font-weight="700" fill="#0f172a">${safeInitials}</text>
+      <text x="48" y="60" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="34" font-weight="700" fill="#0e1230">${safeInitials}</text>
     </svg>
   `);
 }
@@ -141,7 +149,7 @@ const SELLERS = {
       id: 'seller-self-001',
       username: 'alex.morgan',
       displayName: 'Alex Morgan',
-      avatarUrl: buildAvatar('AM', '#34d399', '#0f766e'),
+      avatarUrl: buildAvatar('AM', '#b4beff', '#4a51c8'),
       level: 'level_two',
       rating: 4.87,
       ratingCount: 342,
@@ -152,7 +160,7 @@ const SELLERS = {
       id: 'seller-nova-002',
       username: 'nova.studio',
       displayName: 'Nova Studio',
-      avatarUrl: buildAvatar('NS', '#a78bfa', '#4338ca'),
+      avatarUrl: buildAvatar('NS', '#a9e6cc', '#1f7e5b'),
       level: 'level_two',
       rating: 4.92,
       ratingCount: 1184,
@@ -163,7 +171,7 @@ const SELLERS = {
       id: 'seller-pixel-003',
       username: 'pixel.forge',
       displayName: 'Pixel Forge',
-      avatarUrl: buildAvatar('PF', '#f472b6', '#9d174d'),
+      avatarUrl: buildAvatar('PF', '#f8bfc0', '#a83a44'),
       level: 'level_one',
       rating: 4.78,
       ratingCount: 296,
@@ -174,7 +182,7 @@ const SELLERS = {
       id: 'seller-kai-004',
       username: 'kai.motion',
       displayName: 'Kai Motion',
-      avatarUrl: buildAvatar('KM', '#38bdf8', '#1d4ed8'),
+      avatarUrl: buildAvatar('KM', '#bfdff8', '#1f5c8c'),
       level: 'top_rated',
       rating: 4.99,
       ratingCount: 2417,
@@ -185,7 +193,7 @@ const SELLERS = {
       id: 'seller-lumen-005',
       username: 'lumen.audio',
       displayName: 'Lumen Audio',
-      avatarUrl: buildAvatar('LA', '#fbbf24', '#b45309'),
+      avatarUrl: buildAvatar('LA', '#f6d6a1', '#8a5f1b'),
       level: 'new_seller',
       rating: 4.64,
       ratingCount: 58,
@@ -211,9 +219,13 @@ export const CURRENT_USER: UserProfile = {
   responseTimeHours: 1.4,
   onTimeDeliveryPercent: 98,
   orderCompletionPercent: 99,
-  totalEarnedCents: 612_450,
-  availableBalanceCents: 184_260,
-  pendingClearanceCents: 43_980,
+  // Lifetime net earnings: the year-to-date gross of 2,418,600 follows the
+  // 74 completed orders above (32,684 average) at the platform's 20% fee.
+  totalEarnedCents: 1_934_880,
+  // These two mirror the derived ledger exactly; verify-logic asserts the
+  // invariant so the balance tiles and the ledger subtotal cannot drift apart.
+  availableBalanceCents: 13_200,
+  pendingClearanceCents: 233_600,
 };
 
 /* -------------------------------------------------------------------------- */
@@ -775,12 +787,12 @@ export const SEED_GIGS: GigItem[] = GIG_SEEDS.map((seed) => {
 /* -------------------------------------------------------------------------- */
 
 const BUYERS = [
-  { id: 'buyer-101', username: 'mira.kowalski', avatarFrom: '#fda4af', avatarTo: '#9f1239' },
-  { id: 'buyer-102', username: 'devon.hart', avatarFrom: '#93c5fd', avatarTo: '#1e3a8a' },
-  { id: 'buyer-103', username: 'sora.tanaka', avatarFrom: '#fcd34d', avatarTo: '#92400e' },
-  { id: 'buyer-104', username: 'lena.brandt', avatarFrom: '#86efac', avatarTo: '#166534' },
-  { id: 'buyer-105', username: 'omar.haddad', avatarFrom: '#c4b5fd', avatarTo: '#5b21b6' },
-  { id: 'buyer-106', username: 'ruth.oyelaran', avatarFrom: '#67e8f9', avatarTo: '#155e75' },
+  { id: 'buyer-101', username: 'mira.kowalski', avatarFrom: '#f8bfc0', avatarTo: '#a83a44' },
+  { id: 'buyer-102', username: 'devon.hart', avatarFrom: '#bfdff8', avatarTo: '#1f5c8c' },
+  { id: 'buyer-103', username: 'sora.tanaka', avatarFrom: '#f6d6a1', avatarTo: '#8a5f1b' },
+  { id: 'buyer-104', username: 'lena.brandt', avatarFrom: '#a9e6cc', avatarTo: '#1f7e5b' },
+  { id: 'buyer-105', username: 'omar.haddad', avatarFrom: '#cbb8fb', avatarTo: '#453a9e' },
+  { id: 'buyer-106', username: 'ruth.oyelaran', avatarFrom: '#9fe3e3', avatarTo: '#17605f' },
   // Index 6: the signed-in account also buys on the marketplace. Both personas
   // share one identity, so buyer-mode authorization can be exercised for real.
   { id: CURRENT_USER.id, username: CURRENT_USER.username, avatarFrom: '#34d399', avatarTo: '#0f766e' },
@@ -1129,7 +1141,7 @@ export const SEED_SELLER_METRICS: SellerMetricBreakdown[] = [
     period: 'last_90_days',
     grossVolumeCents: 1_984_500,
     completedOrdersCount: 61,
-    averageSellingPriceCents: 32_532,
+    averageSellingPriceCents: 32_533,
     profileVisitsCount: 26_740,
     conversionRatePercent: 5.4,
   },
@@ -1213,80 +1225,71 @@ export const SEED_KPI_SERIES: SellerKpiSeries[] = [
   },
 ];
 
-export const SEED_LEDGER: LedgerEntry[] = [
-  {
-    id: 'ledger-001',
-    orderNumber: 'GH-0006F',
-    gigTitle: 'I will design a timeless brand identity system for your startup',
-    grossCents: 54_900,
-    feeCents: calculateServiceFeeCents(54_900),
-    netCents: calculateNetRevenueCents(54_900),
-    createdAt: isoFromOffset(ANCHOR, -55),
-    availableAt: isoFromOffset(ANCHOR, -48),
-    status: 'paid_out',
-    method: 'Wise ···· 4821',
-  },
-  {
-    id: 'ledger-002',
-    orderNumber: 'GH-0007A',
-    gigTitle: 'I will create a 60 second animated explainer video',
-    grossCents: 16_500,
-    feeCents: calculateServiceFeeCents(16_500),
-    netCents: calculateNetRevenueCents(16_500),
-    createdAt: isoFromOffset(ANCHOR, -36),
-    availableAt: isoFromOffset(ANCHOR, -29),
-    status: 'paid_out',
-    method: 'Wise ···· 4821',
-  },
-  {
-    id: 'ledger-003',
-    orderNumber: 'GH-0001B',
-    gigTitle: 'I will grow your organic traffic with a technical SEO sprint',
-    grossCents: 21_000,
-    feeCents: calculateServiceFeeCents(21_000),
-    netCents: calculateNetRevenueCents(21_000),
-    createdAt: isoFromOffset(ANCHOR, -3),
-    availableAt: isoFromOffset(ANCHOR, 4),
-    status: 'pending_clearance',
-    method: 'Wise ···· 4821',
-  },
-  {
-    id: 'ledger-004',
-    orderNumber: 'GH-0003C',
-    gigTitle: 'I will edit 15 UGC clips into scroll stopping vertical ads',
-    grossCents: 13_600,
-    feeCents: calculateServiceFeeCents(13_600),
-    netCents: calculateNetRevenueCents(13_600),
-    createdAt: isoFromOffset(ANCHOR, -2),
-    availableAt: isoFromOffset(ANCHOR, 5),
-    status: 'pending_clearance',
-    method: 'Wise ···· 4821',
-  },
-  {
-    id: 'ledger-005',
-    orderNumber: 'GH-0004D',
-    gigTitle: 'I will optimise and harden your REST API for production traffic',
-    grossCents: 9_400,
-    feeCents: calculateServiceFeeCents(9_400),
-    netCents: calculateNetRevenueCents(9_400),
-    createdAt: isoFromOffset(ANCHOR, -5),
-    availableAt: isoFromOffset(ANCHOR, 2),
-    status: 'pending_clearance',
-    method: 'Wise ···· 4821',
-  },
-  {
-    id: 'ledger-006',
-    orderNumber: 'GH-0008E',
-    gigTitle: 'I will write conversion focused landing page copy that sells',
-    grossCents: 9_600,
-    feeCents: calculateServiceFeeCents(9_600),
-    netCents: calculateNetRevenueCents(9_600),
-    createdAt: isoFromOffset(ANCHOR, -22),
-    availableAt: isoFromOffset(ANCHOR, -15),
-    status: 'refunded',
-    method: 'Refunded to buyer',
-  },
-];
+/*
+ * The ledger is a projection of the orders, never a second hand-written copy.
+ * `delivered` and `revision` orders sit inside the seven-day clearance window, a
+ * cancelled order was refunded to the buyer, and a completed order has either
+ * already been withdrawn (`paid_out`) or cleared and is waiting in the available
+ * balance (`available`). Because every row is derived, the ledger can no longer
+ * disagree with the order table rendered next to it.
+ */
+const LEDGER_STATUS_BY_ORDER: Partial<Record<OrderStatus, LedgerEntryStatus>> = {
+  delivered: 'pending_clearance',
+  revision: 'pending_clearance',
+  cancelled: 'refunded',
+  completed: 'available',
+};
+
+const CLEARANCE_WINDOW_DAYS = 7;
+const DAY_MS = 86_400_000;
+const PAYOUT_METHOD = 'Wise ···· 4821';
+const REFUND_METHOD = 'Refunded to buyer';
+
+const completedAtOf = (order: OrderItem): string => order.completedAt ?? order.startDate;
+
+// The two completed orders show both halves of the payout story: the earlier
+// one has already been withdrawn, the later one has cleared and is available.
+const WITHDRAWN_ORDER_ID = [...SEED_ORDERS]
+  .filter((order) => order.status === 'completed')
+  .sort((a, b) => Date.parse(completedAtOf(a)) - Date.parse(completedAtOf(b)))[0]?.id;
+
+function ledgerStatusFor(order: OrderItem): LedgerEntryStatus | undefined {
+  const status = LEDGER_STATUS_BY_ORDER[order.status];
+  if (status === undefined || status !== 'available') {
+    return status;
+  }
+  return order.id === WITHDRAWN_ORDER_ID ? 'paid_out' : 'available';
+}
+
+export const SEED_LEDGER: LedgerEntry[] = SEED_ORDERS.flatMap((order, orderIndex) => {
+  const status = ledgerStatusFor(order);
+  if (status === undefined) {
+    return [];
+  }
+  // Money starts clearing when the work was handed over, so the window opens at
+  // the delivery timestamp when there is one.
+  const createdAt = order.deliveredAt ?? completedAtOf(order);
+  return [
+    {
+      id: `ledger-${String(orderIndex + 1).padStart(3, '0')}`,
+      orderNumber: order.orderNumber,
+      gigTitle: order.gigTitle,
+      grossCents: order.amountCents,
+      feeCents: order.serviceFeeCents,
+      netCents: order.netRevenueCents,
+      createdAt,
+      availableAt: new Date(Date.parse(createdAt) + CLEARANCE_WINDOW_DAYS * DAY_MS).toISOString(),
+      status,
+      method: status === 'refunded' ? REFUND_METHOD : PAYOUT_METHOD,
+    },
+  ];
+});
+
+/** Ledger net totals grouped by settlement status (single source for balances). */
+export const SEED_LEDGER_TOTALS = SEED_LEDGER.reduce<Record<LedgerEntryStatus, number>>(
+  (totals, entry) => ({ ...totals, [entry.status]: totals[entry.status] + entry.netCents }),
+  { available: 0, pending_clearance: 0, paid_out: 0, refunded: 0 }
+);
 
 export const SEED_NOTIFICATIONS: NotificationItem[] = [
   {
@@ -1308,8 +1311,10 @@ export const SEED_NOTIFICATIONS: NotificationItem[] = [
   {
     id: 'notification-003',
     kind: 'payout',
-    title: 'Balance cleared',
-    body: '$272.40 moved from pending clearance to your available balance.',
+    title: 'Clearance update',
+    // Mirrors the derived ledger: three orders are clearing for exactly
+    // $2,336.00, and the earliest of them is the one releasing first.
+    body: 'Three orders totalling $2,336.00 are clearing. The first releases within the week.',
     createdAt: isoFromOffset(ANCHOR, -2, -5),
     isRead: true,
   },

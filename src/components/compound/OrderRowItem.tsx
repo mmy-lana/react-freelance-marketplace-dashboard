@@ -57,8 +57,8 @@ export function OrderRowItem({
       data-testid={`order-row-${order.id}`}
       data-order-status={order.status}
       className={cn(
-        'border-b border-slate-800/80 transition-colors last:border-b-0 hover:bg-slate-800/40',
-        isActive && 'bg-emerald-500/5',
+        'border-b border-line/80 transition-colors last:border-b-0 hover:bg-surface/40',
+        isActive && 'bg-brand/5',
         className
       )}
     >
@@ -74,12 +74,12 @@ export function OrderRowItem({
             alt=""
             loading="lazy"
             decoding="async"
-            className="size-11 shrink-0 rounded-lg border border-slate-700 object-cover"
+            className="size-11 shrink-0 rounded-lg border border-line object-cover"
           />
           <span className="min-w-0">
-            <span className="tabular block text-xs font-semibold text-slate-400">{order.orderNumber}</span>
-            <span className="block truncate text-sm font-medium text-white">{order.gigTitle}</span>
-            <span className="mt-1 flex items-center gap-1.5 text-[11px] text-slate-500">
+            <span className="tabular block text-xs font-semibold text-ink-muted">{order.orderNumber}</span>
+            <span className="block truncate text-sm font-medium text-ink">{order.gigTitle}</span>
+            <span className="mt-1 flex items-center gap-1.5 text-[11px] text-ink-faint">
               <Badge tone="neutral" size="sm">
                 {PACKAGE_TIER_LABELS[order.tier]}
               </Badge>
@@ -95,7 +95,7 @@ export function OrderRowItem({
         {showNetColumn ? (
           <span className="flex items-center gap-2">
             <Avatar src={order.buyerAvatarUrl} name={order.buyerUsername} size="sm" />
-            <span className="truncate text-sm text-slate-300">{order.buyerUsername}</span>
+            <span className="truncate text-sm text-ink">{order.buyerUsername}</span>
           </span>
         ) : (
           <Badge tone="brand" size="sm">
@@ -105,7 +105,7 @@ export function OrderRowItem({
       </td>
 
       <td className="hidden px-3 py-3 align-middle lg:table-cell">
-        <span className="text-sm text-slate-300">{formatShortDate(order.startDate)}</span>
+        <span className="text-sm text-ink">{formatShortDate(order.startDate)}</span>
       </td>
 
       <td className="px-3 py-3 align-middle">
@@ -114,8 +114,8 @@ export function OrderRowItem({
 
       <td className="px-3 py-3 align-middle">
         <div className="flex flex-col gap-1">
-          <span className="tabular text-sm font-semibold text-white">{formatCentsToUsd(order.amountCents)}</span>
-          <span className="tabular hidden text-[11px] text-slate-500 lg:block">
+          <span className="tabular text-sm font-semibold text-ink">{formatCentsToUsd(order.amountCents)}</span>
+          <span className="tabular hidden text-[11px] text-ink-faint lg:block">
             fee {formatCentsToUsd(order.serviceFeeCents)}
           </span>
         </div>
@@ -125,14 +125,14 @@ export function OrderRowItem({
         {showCountdown ? (
           <CountdownClock dueDateIsoString={order.dueDate} status={order.status} size="sm" />
         ) : (
-          <span className="text-xs text-slate-500">{formatShortDate(order.dueDate)}</span>
+          <span className="text-xs text-ink-faint">{formatShortDate(order.dueDate)}</span>
         )}
       </td>
 
       <td className="px-3 py-3 text-right align-middle">
         <div className="flex items-center justify-end gap-2">
           {order.revisionCountRemaining > 0 && showNetColumn ? (
-            <span className="tabular hidden items-center gap-1 text-[11px] text-slate-500 md:inline-flex">
+            <span className="tabular hidden items-center gap-1 text-[11px] text-ink-faint md:inline-flex">
               <RefreshCcw aria-hidden="true" className="size-3" />
               {order.revisionCountRemaining} left
             </span>
@@ -142,7 +142,7 @@ export function OrderRowItem({
               type="button"
               onClick={() => onRequestRevision?.(order.id)}
               data-testid={`order-revision-${order.id}`}
-              className="inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-amber-500/40 px-3 text-xs font-semibold text-amber-200 transition-colors hover:bg-amber-500/10"
+              className="inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-accent/40 px-3 text-xs font-semibold text-accent-soft transition-colors hover:bg-accent/10"
             >
               Request revision
             </button>
@@ -152,13 +152,13 @@ export function OrderRowItem({
               type="button"
               onClick={() => onTransition?.(order.id, transition.status)}
               data-testid={`order-action-${order.id}`}
-              className="inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-emerald-500/40 px-3 text-xs font-semibold text-emerald-300 transition-colors hover:bg-emerald-500/10"
+              className="inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-brand/40 px-3 text-xs font-semibold text-brand-soft transition-colors hover:bg-brand/10"
             >
               {transition.label}
               <ChevronRight aria-hidden="true" className="size-3.5" />
             </button>
           ) : (
-            <span className="inline-flex min-h-[44px] items-center px-2 text-xs text-slate-500">
+            <span className="inline-flex min-h-[44px] items-center px-2 text-xs text-ink-faint">
               {ORDER_STATUS_TRANSITIONS[order.status].length === 0 ? 'Terminal' : 'No action'}
             </span>
           )}

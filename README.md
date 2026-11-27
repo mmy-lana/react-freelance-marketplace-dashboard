@@ -52,14 +52,44 @@ Self-approval and self-dispute are blocked at the engine level.
 
 ## Tech Stack
 
-- **Framework:** React (Latest stable)
+- **Framework:** React (dependency versions pinned in `package.json`)
 - **Styling:** Tailwind CSS (Modern CSS-first configuration via `@theme`)
 - **Language:** TypeScript (Strict mode enabled)
 - **Bundler:** Vite
 - **Icons:** Lucide React (Zero decorative emojis)
 - **State & Storage:** Custom reactive hook bus (`useLocalStorageSync`) with cross-tab and in-tab event synchronization
-- **Testing:** Puppeteer Core (Headless Chromium verification harness)
+- **Testing:** Logic-level assertion suite (94 checks, `pnpm test`) and Puppeteer Core (headless Chromium verification harness)
 - **Package Manager:** `pnpm` (Strict)
+
+---
+
+## Design System
+
+One deliberate palette, declared once in `src/index.css` under `@theme`, and enforced by lint so it cannot drift back to framework defaults.
+
+**Direction:** warm graphite paper under a single cool interactive signal. Surfaces sit at hue ~35deg (bone-charcoal, `#131110` canvas), so the amber-warm neutrals carry the product's craft and money surfaces, while periwinkle is the *only* hue that means "this is clickable". Marigold deliberately doubles as both the money/tier accent and the warning signal, which is why warnings never use a red tint - coral is reserved for genuinely destructive outcomes.
+
+| Role | Token | Hex | Contrast on `surface` (`surface-raised`) |
+|---|---|---|---|
+| Canvas / page | `canvas`, `canvas-deep` | `#131110`, `#0c0b0a` | base |
+| Surface | `surface`, `surface-raised`, `surface-sunken` | `#1b1917`, `#26231f`, `#161412` | base |
+| Hairline / strong hairline | `line`, `line-strong` | `#3a342c`, `#7a6c58` | 3.43:1 (3.06:1) — non-text UI |
+| Body ink | `ink` | `#f7f2e8` | 15.71:1 (14.02:1) |
+| Secondary ink | `ink-muted` | `#cfc6b3` | 10.34:1 (9.22:1) |
+| Tertiary ink | `ink-faint` | `#ab9f88` | 6.72:1 (5.99:1) |
+| Interactive signal | `brand` / `brand-fill` / `brand-soft` | `#9daaff` / `#7e8df6` / `#c6ccff` | 8.04:1 (7.17:1); `brand-ink` on `brand-fill` = 6.12:1 |
+| Money & warning | `accent` / `accent-fill` / `accent-soft` | `#e9b45c` / `#d9a24a` / `#f6d6a1` | 9.31:1 (8.30:1); `accent-ink` on `accent-fill` = 7.71:1 |
+| Achieved / success | `success` / `success-fill` / `success-soft` | `#59c79a` / `#2fa97b` / `#a9e6cc` | 8.40:1 (7.49:1); `success-ink` on `success-fill` = 5.62:1 |
+| Destructive | `danger` / `danger-fill` / `danger-soft` | `#f0737a` / `#d9535c` / `#f8bfc0` | 6.21:1 (5.54:1); `danger-ink` on `danger-fill` = 4.70:1 |
+| Informational | `info` / `info-fill` / `info-soft` | `#79bbef` / `#4e9bda` / `#bfdff8` | 8.49:1 (7.57:1); `info-ink` on `info-fill` = 5.96:1 |
+
+Rules that keep it honest:
+
+- **Five signalled hues, no more:** periwinkle (interaction), marigold (money/warning), jade (achieved), coral (destructive), sky (informational). Everything else is a warm neutral, so colour always means something.
+- **No stock palettes.** `scripts/lint.mjs` fails the build on any `*-slate-*`, `*-emerald-*`, `*-indigo-*`, `*-rose-*` … utility, so a default Tailwind palette cannot creep back in.
+- **No raw hex outside the token layer.** The same lint rejects hex literals in components; generated SVG artwork (`src/utils/seedData.ts`) is the documented exception, because a data URI cannot resolve CSS custom properties. The sparkline paints with `currentColor` for exactly this reason.
+- **Text tokens are chosen by measurement,** not by eye: every ratio above is computed against the composited background it renders on, at the deepest surface a token can land on (`surface-raised`, in parentheses). The browser battery re-checks the same ratios at five viewports by alpha-compositing every translucent layer.
+- **Self-hosted type.** Inter (400/500/600/700) and Space Grotesk (500/600/700) ship as `woff2` in `public/fonts` and are preloaded, so the dashboard renders its real typeface offline and in the first paint instead of waiting on a third-party font CDN.
 
 ---
 
@@ -114,13 +144,21 @@ The project includes an end-to-end headless browser verification harness that ru
 
 ### Available Verification Scripts
 
-- **Full Verification Pipeline (Build + Icon Lint + Responsive Verification + Security Audit):**
+- **Full Verification Pipeline (Build + Lint + Responsive Verification + Security Audit):**
   ```bash
   pnpm verify
   ```
 - **Typecheck:**
   ```bash
   pnpm typecheck
+  ```
+- **Lint (Source Hygiene Rules + Zero Emoji Icon Policy):**
+  ```bash
+  pnpm lint
+  ```
+- **Logic Test Suite (94 assertions over the compiled domain modules):**
+  ```bash
+  pnpm test
   ```
 - **Icon Policy Lint (Zero Emoji Gate):**
   ```bash
@@ -131,20 +169,44 @@ The project includes an end-to-end headless browser verification harness that ru
   pnpm verify:audit
   ```
 
+`scripts/verify.mjs` carries the DOM contracts for the phases this product was built through. Phases 1-4 describe the interim foundation and design-system routes that the marketplace shell replaced, so `pnpm verify` runs the two phases that exist in the shipped app (5: responsive flows, 6: security and domain isolation), and the script defaults to phase 6 when invoked without an argument.
+
+### Claim Verification (README Claim Rows)
+
+Every substantive claim made in this README is captured below and mapped to the automated run that exercises it (`pnpm test`, `pnpm lint`, `pnpm verify`). The logic suite runs 94 assertions and leaves no open notes: the demo ledger is not a second hand-written table but a projection of the order list, so every row is generated from an order, its clearance window and the platform fee. The suite asserts that projection directly (one row per settled order, none for work still in flight, the 7-day window, and totals that equal the ledger subtotals shown on the Earnings tiles).
+
+| # | README claim | Evidence run | Result |
+|---|---|---|---|
+| 1 | Dual-persona role isolation (seller/buyer views & workflows) | `pnpm test` §5–7, §9 + browser battery (5 viewports) | Verified |
+| 2 | Guarded order lifecycle; self-approval/self-dispute blocked | `pnpm test` §6 pipeline transitions & authorization | Verified |
+| 3 | Escrow attribution (FIN-01) | `pnpm test` §1 fee/net math + §3–4 ledger projection | Verified |
+| 4 | Access control (SEC-01) actor-to-role validation | `pnpm test` §6 authorization matrix | Verified |
+| 5 | XML sanitization (SEC-02) | `pnpm test` §11 XSS battery | Verified |
+| 6 | CSV formula-injection mitigation (SEC-03 / CWE-1236) | `pnpm test` §11 XSS battery | Verified |
+| 7 | Transactional storage & rollback (DATA-01) | `pnpm test` §10 persistence/sanitizers | Verified |
+| 8 | Icon policy (CODE-01), zero decorative emojis | `pnpm lint` (icon scan) | Verified |
+| 9 | Earnings/payout math, money parsing & formatting | `pnpm test` §1–3 (94/94 assertions) | Verified |
+| 10 | Delivery file constraints & tier progression thresholds | `pnpm test` §7–8 (hand-computed cases) | Verified |
+| 11 | Deterministic seed dataset & chart series | `pnpm test` §4 (ledger projection), §9 | Verified; ledger and orders agree on every row |
+| 12 | Headless verification across 5 mandatory viewports | `pnpm verify` browser battery | Verified |
+| 13 | Marketplace benchmark comparisons (Marketplace Explorer) | benchmark values come from the seed dataset | Basis disclosed: sample data (in-app sample-data banner) |
+
 ---
 
 ## Directory Structure
 
 ```
 ├── scripts/
+│   ├── lint.mjs                # Source hygiene lint (debugger/console/any/var/dialogs)
 │   ├── lint-icons.mjs          # AST/regex scanner preventing pictographic character leaks
+│   ├── verify-logic.cjs        # Logic-level assertion suite over compiled domain modules
 │   └── verify.mjs              # Headless Chrome test runner across 5 viewports
 ├── src/
 │   ├── components/
 │   │   ├── compound/           # Compound feature molecules (GigCard, TierMatrix, Countdown, Rows)
 │   │   ├── domain/             # Complete domain views (Explorer, Dashboard, Queue, Earnings, Profile)
 │   │   ├── primitives/         # Atomic accessible primitives (Button, Input, Select, Modal, Tabs)
-│   │   └── shell/              # Application layout (AppHeader, MobileNav)
+│   │   └── shell/              # Application layout (AppHeader, MobileNav, SampleDataBanner)
 │   ├── context/
 │   │   ├── MarketplaceContext.tsx # Central transactional data repository & mutation engine
 │   │   └── ToastContext.tsx       # Accessible non-blocking toast notifications
@@ -165,6 +227,7 @@ The project includes an end-to-end headless browser verification harness that ru
 │   ├── index.css               # Tailwind CSS tokens, typography, and animation definitions
 │   └── main.tsx                # Application root mounting
 ├── index.html                  # HTML5 shell with viewport-fit meta headers
+├── LICENSE                     # MIT license text (mirrored by the `license` field in package.json)
 ├── package.json
 ├── tsconfig.json
 └── vite.config.ts

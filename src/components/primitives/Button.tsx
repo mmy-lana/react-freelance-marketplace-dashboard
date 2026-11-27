@@ -7,14 +7,17 @@ export type ButtonSize = 'sm' | 'md' | 'lg';
 
 const VARIANT_STYLES: Record<ButtonVariant, string> = {
   primary:
-    'bg-emerald-500 text-slate-950 hover:bg-emerald-400 active:bg-emerald-600 disabled:bg-emerald-500/40 disabled:text-slate-950/60 shadow-sm shadow-emerald-950/40',
+    // Disabled states drop the translucent brand fill: brand-ink at 60% on top
+    // of a 40% brand wash measured 1.4:1. A sunken surface keeps the button
+    // obviously inert while its label stays readable (ink-faint = 6.72:1).
+    'bg-brand text-brand-ink hover:bg-brand active:bg-brand-fill shadow-sm shadow-brand-ink/40 disabled:bg-surface-raised disabled:text-ink-faint disabled:shadow-none',
   secondary:
-    'bg-slate-800 text-slate-100 hover:bg-slate-700 active:bg-slate-600 border border-slate-700 disabled:bg-slate-800/50 disabled:text-slate-500',
+    'bg-surface text-ink hover:bg-surface-raised active:bg-line border border-line disabled:bg-surface/50 disabled:text-ink-faint',
   outline:
-    'border border-slate-600 bg-transparent text-slate-200 hover:border-emerald-400 hover:text-emerald-300 active:bg-slate-800 disabled:border-slate-700 disabled:text-slate-600',
+    'border border-line-strong bg-transparent text-ink hover:border-brand hover:text-brand-soft active:bg-surface disabled:border-line disabled:text-ink-faint',
   danger:
-    'bg-rose-600 text-white hover:bg-rose-500 active:bg-rose-700 disabled:bg-rose-600/40 disabled:text-white/60 shadow-sm shadow-rose-950/40',
-  ghost: 'bg-transparent text-slate-300 hover:bg-slate-800 hover:text-slate-100 active:bg-slate-700 disabled:text-slate-600',
+    'bg-danger-fill text-ink hover:bg-danger active:bg-danger-fill shadow-sm shadow-danger-ink/40 disabled:bg-surface-raised disabled:text-ink-faint disabled:shadow-none',
+  ghost: 'bg-transparent text-ink hover:bg-surface hover:text-ink active:bg-surface-raised disabled:text-ink-faint',
 };
 
 const SIZE_STYLES: Record<ButtonSize, string> = {

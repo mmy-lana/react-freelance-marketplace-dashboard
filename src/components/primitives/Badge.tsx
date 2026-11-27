@@ -13,13 +13,13 @@ export type BadgeTone = 'neutral' | 'brand' | 'warning' | 'danger' | 'info' | 's
 export type BadgeSize = 'sm' | 'md';
 
 const TONE_STYLES: Record<BadgeTone, string> = {
-  neutral: 'border-slate-600/70 bg-slate-700/40 text-slate-300',
-  brand: 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300',
-  success: 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300',
-  warning: 'border-amber-400/40 bg-amber-400/15 text-amber-300',
-  danger: 'border-rose-500/40 bg-rose-500/15 text-rose-300',
-  info: 'border-sky-400/40 bg-sky-400/15 text-sky-300',
-  outline: 'border-slate-600 bg-transparent text-slate-400',
+  neutral: 'border-line-strong/70 bg-surface-raised/40 text-ink',
+  brand: 'border-brand/40 bg-brand/15 text-brand-soft',
+  success: 'border-success/40 bg-success/15 text-success-soft',
+  warning: 'border-accent/40 bg-accent/15 text-accent-soft',
+  danger: 'border-danger/40 bg-danger/15 text-danger-soft',
+  info: 'border-info/40 bg-info/15 text-info',
+  outline: 'border-line-strong bg-transparent text-ink-muted',
 };
 
 const SIZE_STYLES: Record<BadgeSize, string> = {

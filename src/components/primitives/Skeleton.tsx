@@ -26,7 +26,7 @@ export function Skeleton({ variant = 'text', className, label = 'Loading content
       aria-live="polite"
       aria-label={label}
       data-testid={testId}
-      className={cn('block animate-pulse bg-slate-700/50', VARIANT_STYLES[variant], className)}
+      className={cn('block animate-pulse bg-surface-raised/50', VARIANT_STYLES[variant], className)}
     />
   );
 }
@@ -50,20 +50,20 @@ export function SkeletonGrid({ count = 6, className, testId }: SkeletonGridProps
       {Array.from({ length: count }).map((_, index) => (
         <div
           key={index}
-          className="overflow-hidden rounded-2xl border border-slate-700/70 bg-slate-800/50"
+          className="overflow-hidden rounded-2xl border border-line/70 bg-surface/50"
           aria-hidden="true"
         >
-          <div className="aspect-[16/10] w-full animate-pulse bg-slate-700/50" />
+          <div className="aspect-[16/10] w-full animate-pulse bg-surface-raised/50" />
           <div className="space-y-3 p-4">
             <div className="flex items-center gap-3">
-              <span className="size-9 animate-pulse rounded-full bg-slate-700/60" />
-              <span className="h-3 w-24 animate-pulse rounded bg-slate-700/60" />
+              <span className="size-9 animate-pulse rounded-full bg-surface-raised/60" />
+              <span className="h-3 w-24 animate-pulse rounded bg-surface-raised/60" />
             </div>
-            <span className="block h-4 w-full animate-pulse rounded bg-slate-700/50" />
-            <span className="block h-4 w-2/3 animate-pulse rounded bg-slate-700/50" />
+            <span className="block h-4 w-full animate-pulse rounded bg-surface-raised/50" />
+            <span className="block h-4 w-2/3 animate-pulse rounded bg-surface-raised/50" />
             <div className="flex items-center justify-between pt-2">
-              <span className="h-4 w-20 animate-pulse rounded bg-slate-700/60" />
-              <span className="h-4 w-14 animate-pulse rounded bg-slate-700/60" />
+              <span className="h-4 w-20 animate-pulse rounded bg-surface-raised/60" />
+              <span className="h-4 w-14 animate-pulse rounded bg-surface-raised/60" />
             </div>
           </div>
         </div>
@@ -86,14 +86,14 @@ export function SkeletonList({ rows = 5, className, testId }: SkeletonListProps)
         <div
           key={index}
           aria-hidden="true"
-          className="flex min-h-[72px] items-center gap-3 rounded-xl border border-slate-700/60 bg-slate-800/40 p-3"
+          className="flex min-h-[72px] items-center gap-3 rounded-xl border border-line/60 bg-surface/40 p-3"
         >
-          <span className="size-11 shrink-0 animate-pulse rounded-lg bg-slate-700/60" />
+          <span className="size-11 shrink-0 animate-pulse rounded-lg bg-surface-raised/60" />
           <div className="min-w-0 flex-1 space-y-2">
-            <span className="block h-3.5 w-3/4 animate-pulse rounded bg-slate-700/60" />
-            <span className="block h-3 w-1/3 animate-pulse rounded bg-slate-700/40" />
+            <span className="block h-3.5 w-3/4 animate-pulse rounded bg-surface-raised/60" />
+            <span className="block h-3 w-1/3 animate-pulse rounded bg-surface-raised/40" />
           </div>
-          <span className="h-6 w-20 shrink-0 animate-pulse rounded-full bg-slate-700/50" />
+          <span className="h-6 w-20 shrink-0 animate-pulse rounded-full bg-surface-raised/50" />
         </div>
       ))}
     </div>
@@ -107,15 +107,15 @@ export function SkeletonProfile({ className, testId }: { className?: string; tes
       role="status"
       aria-label="Loading seller profile"
       data-testid={testId}
-      className={cn('flex items-center gap-4 rounded-2xl border border-slate-700/70 bg-slate-800/40 p-4', className)}
+      className={cn('flex items-center gap-4 rounded-2xl border border-line/70 bg-surface/40 p-4', className)}
     >
-      <span aria-hidden="true" className="size-16 shrink-0 animate-pulse rounded-full bg-slate-700/60" />
+      <span aria-hidden="true" className="size-16 shrink-0 animate-pulse rounded-full bg-surface-raised/60" />
       <div className="min-w-0 flex-1 space-y-3">
-        <span aria-hidden="true" className="block h-4 w-40 animate-pulse rounded bg-slate-700/60" />
-        <span aria-hidden="true" className="block h-3 w-64 max-w-full animate-pulse rounded bg-slate-700/40" />
+        <span aria-hidden="true" className="block h-4 w-40 animate-pulse rounded bg-surface-raised/60" />
+        <span aria-hidden="true" className="block h-3 w-64 max-w-full animate-pulse rounded bg-surface-raised/40" />
         <div className="flex gap-2 pt-1">
-          <span aria-hidden="true" className="h-6 w-20 animate-pulse rounded-full bg-slate-700/50" />
-          <span aria-hidden="true" className="h-6 w-16 animate-pulse rounded-full bg-slate-700/50" />
+          <span aria-hidden="true" className="h-6 w-20 animate-pulse rounded-full bg-surface-raised/50" />
+          <span aria-hidden="true" className="h-6 w-16 animate-pulse rounded-full bg-surface-raised/50" />
         </div>
       </div>
     </div>
@@ -129,11 +129,11 @@ export function SkeletonMetricCard({ className, testId }: { className?: string; 
       role="status"
       aria-label="Loading metric"
       data-testid={testId}
-      className={cn('h-[132px] rounded-2xl border border-slate-700/70 bg-slate-800/40 p-4', className)}
+      className={cn('h-[132px] rounded-2xl border border-line/70 bg-surface/40 p-4', className)}
     >
-      <span aria-hidden="true" className="block h-3 w-24 animate-pulse rounded bg-slate-700/50" />
-      <span aria-hidden="true" className="mt-3 block h-7 w-32 animate-pulse rounded bg-slate-700/60" />
-      <span aria-hidden="true" className="mt-4 block h-10 w-full animate-pulse rounded-lg bg-slate-700/40" />
+      <span aria-hidden="true" className="block h-3 w-24 animate-pulse rounded bg-surface-raised/50" />
+      <span aria-hidden="true" className="mt-3 block h-7 w-32 animate-pulse rounded bg-surface-raised/60" />
+      <span aria-hidden="true" className="mt-4 block h-10 w-full animate-pulse rounded-lg bg-surface-raised/40" />
     </div>
   );
 }

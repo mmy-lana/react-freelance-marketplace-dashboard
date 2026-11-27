@@ -23,7 +23,7 @@ import path from 'node:path';
 import process from 'node:process';
 import puppeteer from 'puppeteer-core';
 
-const PHASE = process.argv[2] ?? '1';
+const PHASE = process.argv[2] ?? '6';
 const PORT = Number(process.env.VERIFY_PORT ?? 4180);
 const BASE_URL = `http://127.0.0.1:${PORT}/`;
 const CHROME_PATH =
@@ -51,6 +51,11 @@ const VIEWPORTS = [
  * `checks` run on the freshly loaded page, `actions` run afterwards as an
  * ordered interaction script (click / type / press / wait / assert-visible /
  * assert-count / assert-text) so interactive contracts are exercised for real.
+ *
+ * Phases 1-4 record the interim foundation, design-system and layout views the
+ * app was built through; those routes were replaced by the marketplace shell, so
+ * only phases 5 and 6 (`pnpm verify`) describe the shipped UI and pass. The
+ * default phase is 6, the full audit.
  */
 const PHASE_ASSERTIONS = {
   1: {

@@ -146,11 +146,11 @@ export function EarningsBreakdownView(): React.JSX.Element {
         />
       </section>
 
-      <section className="rounded-2xl border border-slate-700/70 bg-slate-800/40 p-4 sm:p-5">
+      <section className="rounded-2xl border border-line/70 bg-surface/40 p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-base font-semibold text-white">Transaction ledger</h2>
-            <p className="text-xs text-slate-400">
+            <h2 className="text-base font-semibold text-ink">Transaction ledger</h2>
+            <p className="text-xs text-ink-muted">
               {formatCentsToUsd(totals.available)} available · {formatCentsToUsd(totals.pending_clearance)} clearing ·{' '}
               {formatCentsToUsd(totals.paid_out)} paid out
             </p>
@@ -168,21 +168,21 @@ export function EarningsBreakdownView(): React.JSX.Element {
         {ledger.length === 0 ? (
           <div
             data-testid="earnings-empty-state"
-            className="mt-4 flex flex-col items-center gap-2 rounded-2xl border border-dashed border-slate-700 bg-slate-900/40 px-6 py-12 text-center"
+            className="mt-4 flex flex-col items-center gap-2 rounded-2xl border border-dashed border-line bg-canvas/40 px-6 py-12 text-center"
           >
-            <Wallet aria-hidden="true" className="size-9 text-slate-600" />
-            <h3 className="text-sm font-semibold text-white">No transactions yet</h3>
-            <p className="max-w-sm text-xs text-slate-400">
+            <Wallet aria-hidden="true" className="size-9 text-ink-faint" />
+            <h3 className="text-sm font-semibold text-ink">No transactions yet</h3>
+            <p className="max-w-sm text-xs text-ink-muted">
               Completed orders appear here with their gross amount, service fee and net revenue.
             </p>
           </div>
         ) : (
           <>
-            <div className="mt-4 hidden overflow-x-auto rounded-2xl border border-slate-700/70 md:block">
+            <div className="mt-4 hidden overflow-x-auto rounded-2xl border border-line/70 md:block">
               <table className="w-full min-w-[720px] border-collapse">
                 <caption className="sr-only">Earnings ledger</caption>
                 <thead>
-                  <tr className="border-b border-slate-700/70 text-left text-xs uppercase tracking-wide text-slate-500">
+                  <tr className="border-b border-line/70 text-left text-xs uppercase tracking-wide text-ink-faint">
                     <th scope="col" className="px-3 py-3 font-medium">
                       Order
                     </th>
@@ -208,24 +208,24 @@ export function EarningsBreakdownView(): React.JSX.Element {
                 </thead>
                 <tbody data-testid="ledger-table-body">
                   {ledger.map((entry) => (
-                    <tr key={entry.id} data-testid={`ledger-row-${entry.id}`} className="border-b border-slate-800/80 last:border-b-0">
-                      <th scope="row" className="tabular px-3 py-3 text-left text-xs font-medium text-slate-400">
+                    <tr key={entry.id} data-testid={`ledger-row-${entry.id}`} className="border-b border-line/80 last:border-b-0">
+                      <th scope="row" className="tabular px-3 py-3 text-left text-xs font-medium text-ink-muted">
                         {entry.orderNumber}
                       </th>
                       <td className="max-w-[260px] px-3 py-3">
-                        <span className="line-clamp-1 text-sm text-slate-200">{entry.gigTitle}</span>
+                        <span className="line-clamp-1 text-sm text-ink">{entry.gigTitle}</span>
                       </td>
-                      <td className="tabular px-3 py-3 text-sm text-slate-300">{formatCentsToUsd(entry.grossCents)}</td>
-                      <td className="tabular hidden px-3 py-3 text-sm text-slate-400 lg:table-cell">
+                      <td className="tabular px-3 py-3 text-sm text-ink">{formatCentsToUsd(entry.grossCents)}</td>
+                      <td className="tabular hidden px-3 py-3 text-sm text-ink-muted lg:table-cell">
                         −{formatCentsToUsd(entry.feeCents)}
                       </td>
-                      <td className="tabular px-3 py-3 text-sm font-semibold text-white">{formatCentsToUsd(entry.netCents)}</td>
+                      <td className="tabular px-3 py-3 text-sm font-semibold text-ink">{formatCentsToUsd(entry.netCents)}</td>
                       <td className="px-3 py-3">
                         <Badge tone={STATUS_TONES[entry.status]} size="sm">
                           {STATUS_LABELS[entry.status]}
                         </Badge>
                       </td>
-                      <td className="tabular px-3 py-3 text-xs text-slate-400">{formatDateTime(entry.availableAt)}</td>
+                      <td className="tabular px-3 py-3 text-xs text-ink-muted">{formatDateTime(entry.availableAt)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -237,22 +237,22 @@ export function EarningsBreakdownView(): React.JSX.Element {
                 <li
                   key={entry.id}
                   data-testid={`ledger-card-${entry.id}`}
-                  className="rounded-2xl border border-slate-700/70 bg-slate-900/50 p-3"
+                  className="rounded-2xl border border-line/70 bg-canvas/50 p-3"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="tabular text-xs font-semibold text-slate-400">{entry.orderNumber}</p>
-                      <p className="line-clamp-2 text-sm text-slate-200">{entry.gigTitle}</p>
+                      <p className="tabular text-xs font-semibold text-ink-muted">{entry.orderNumber}</p>
+                      <p className="line-clamp-2 text-sm text-ink">{entry.gigTitle}</p>
                     </div>
-                    <span className="tabular shrink-0 text-sm font-bold text-white">{formatCentsToUsd(entry.netCents)}</span>
+                    <span className="tabular shrink-0 text-sm font-bold text-ink">{formatCentsToUsd(entry.netCents)}</span>
                   </div>
                   <div className="mt-2 flex flex-wrap items-center gap-2">
                     <Badge tone={STATUS_TONES[entry.status]} size="sm">
                       {STATUS_LABELS[entry.status]}
                     </Badge>
-                    <span className="tabular text-xs text-slate-500">{formatRelativeTime(entry.createdAt)}</span>
+                    <span className="tabular text-xs text-ink-faint">{formatRelativeTime(entry.createdAt)}</span>
                   </div>
-                  <p className="tabular mt-1.5 text-xs text-slate-500">
+                  <p className="tabular mt-1.5 text-xs text-ink-faint">
                     Gross {formatCentsToUsd(entry.grossCents)} · fee −{formatCentsToUsd(entry.feeCents)} ·{' '}
                     {entry.method}
                   </p>
@@ -260,7 +260,7 @@ export function EarningsBreakdownView(): React.JSX.Element {
               ))}
             </ul>
 
-            <p className="mt-4 text-xs text-slate-500">
+            <p className="mt-4 text-xs text-ink-faint">
               Lifetime settled: <span className="tabular">{formatCentsToUsdWhole(totals.paid_out + totals.available)}</span>
             </p>
           </>
@@ -288,17 +288,17 @@ function BalanceTile({
   return (
     <article
       data-testid={testId}
-      className={cn('flex flex-col gap-2 rounded-2xl border border-slate-700/70 bg-slate-800/40 p-4')}
+      className={cn('flex flex-col gap-2 rounded-2xl border border-line/70 bg-surface/40 p-4')}
     >
-      <p className="flex items-center gap-2 text-xs uppercase tracking-wide text-slate-400">
-        <span aria-hidden="true" className="text-slate-500">
+      <p className="flex items-center gap-2 text-xs uppercase tracking-wide text-ink-muted">
+        <span aria-hidden="true" className="text-ink-faint">
           {icon}
         </span>
         {label}
       </p>
-      <p className="tabular text-2xl font-bold text-white">{formatCentsToUsd(value)}</p>
+      <p className="tabular text-2xl font-bold text-ink">{formatCentsToUsd(value)}</p>
       {trailing}
-      <p className="text-xs text-slate-500">{caption}</p>
+      <p className="text-xs text-ink-faint">{caption}</p>
     </article>
   );
 }

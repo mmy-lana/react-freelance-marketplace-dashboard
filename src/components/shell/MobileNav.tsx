@@ -1,4 +1,4 @@
-import { Compass, Receipt, User, Wallet } from 'lucide-react';
+import { Compass, LayoutDashboard, Receipt, User, Wallet } from 'lucide-react';
 import { useMemo } from 'react';
 import { useMarketplace } from '../../context/MarketplaceContext';
 import type { AppView, SellerMode } from '../../types/marketplace';
@@ -15,6 +15,9 @@ const ACTIVE_STATUSES = ['pending_requirements', 'in_progress', 'delivered', 're
 const NAV_ENTRIES: Record<SellerMode, { id: AppView; label: string; icon: typeof Compass }[]> = {
   seller: [
     { id: 'explorer', label: 'Marketplace', icon: Compass },
+    // The dashboard used to be desktop-only, so the seller's own performance
+    // page was unreachable on a phone.
+    { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
     { id: 'orders', label: 'Orders', icon: Receipt },
     { id: 'earnings', label: 'Earnings', icon: Wallet },
     { id: 'profile', label: 'Profile', icon: User },
@@ -51,7 +54,7 @@ export function MobileNav({ activeView, onNavigate, className }: MobileNavProps)
       data-testid="mobile-nav"
       data-nav-mode={sellerMode}
       className={cn(
-        'fixed inset-x-0 bottom-0 z-50 border-t border-slate-800 bg-slate-900/95 backdrop-blur md:hidden',
+        'fixed inset-x-0 bottom-0 z-50 border-t border-line bg-canvas/95 backdrop-blur md:hidden',
         className
       )}
       style={{ height: 'var(--nav-bottom-height)', paddingBottom: 'env(safe-area-inset-bottom)' }}
@@ -70,18 +73,27 @@ export function MobileNav({ activeView, onNavigate, className }: MobileNavProps)
                 data-testid={`mobile-nav-${entry.id}`}
                 className={cn(
                   'flex h-full w-full flex-col items-center justify-center gap-0.5 rounded-lg px-1 text-[11px] font-medium transition-colors',
-                  isActive ? 'text-emerald-400' : 'text-slate-400'
+                  isActive ? 'text-brand' : 'text-ink-muted'
                 )}
               >
-                <span className="relative">
+                {/*
+                  The label comes first in the DOM so the visible text reads
+                  "Orders 3" — the same order as the accessible name. The icon
+                  block is pulled above it visually with `order`, which keeps
+                  the badge glued to the icon.
+                */}
+                <span className="order-2 max-w-full truncate">{entry.label}</span>
+                {/* Whitespace-only flex children are not rendered, but they keep
+                    the visible text "Orders 3" from becoming "Orders3". */}
+                {' '}
+                <span className="relative order-1">
                   <entry.icon aria-hidden="true" className="size-5" />
                   {badge > 0 ? (
-                    <span className="tabular absolute -right-2 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-emerald-500 px-1 text-[10px] font-bold text-slate-950">
+                    <span className="tabular absolute -right-2 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand px-1 text-[10px] font-bold text-brand-ink">
                       {badge}
                     </span>
                   ) : null}
                 </span>
-                <span className="max-w-full truncate">{entry.label}</span>
               </button>
             </li>
           );

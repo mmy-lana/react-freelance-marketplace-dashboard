@@ -1,10 +1,20 @@
 import { ArrowDownRight, ArrowUpRight, Minus } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { useId, type ReactNode } from 'react';
 import type { MetricSeriesPoint } from '../../types/marketplace';
 import { cn } from '../../utils/cn';
 import { formatCentsToUsd, formatCentsToUsdCompact } from '../../utils/currency';
 
 export type MetricUnit = 'currency' | 'count' | 'percent' | 'rating';
+
+/**
+ * The sparkline paints with `currentColor`, so its hue comes from the same
+ * theme tokens as the delta pill next to it instead of a hard-coded hex.
+ */
+const TREND_SPARK_COLOR: Record<'up' | 'down' | 'flat', string> = {
+  up: 'text-success',
+  down: 'text-danger',
+  flat: 'text-ink-faint',
+};
 
 export interface MetricWidgetProps {
   label: string;
@@ -93,11 +103,12 @@ export function MetricWidget({
   const { line, area, last } = buildSparklinePath(points);
   const hasDelta = typeof deltaPercent === 'number' && Number.isFinite(deltaPercent);
   const trend = !hasDelta ? 'flat' : deltaPercent > 0 ? 'up' : deltaPercent < 0 ? 'down' : 'flat';
+  const gradientId = useId();
 
   const trendStyles: Record<typeof trend, string> = {
-    up: 'bg-emerald-500/15 text-emerald-300',
-    down: 'bg-rose-500/15 text-rose-300',
-    flat: 'bg-slate-700/50 text-slate-300',
+    up: 'bg-brand/15 text-brand-soft',
+    down: 'bg-danger/15 text-danger-soft',
+    flat: 'bg-surface-raised/50 text-ink',
   };
   const TrendIcon = trend === 'up' ? ArrowUpRight : trend === 'down' ? ArrowDownRight : Minus;
 
@@ -108,24 +119,24 @@ export function MetricWidget({
       data-testid={testId}
       data-trend={trend}
       className={cn(
-        'flex h-[132px] flex-col justify-between rounded-2xl border border-slate-700/70 bg-slate-800/50 p-4',
+        'flex h-[132px] flex-col justify-between rounded-2xl border border-line/70 bg-surface/50 p-4',
         className
       )}
     >
       <div className="flex items-start justify-between gap-2">
-        <p className="text-xs font-medium uppercase tracking-wide text-slate-400">{label}</p>
-        {icon ? <span aria-hidden="true" className="text-slate-500">{icon}</span> : null}
+        <p className="text-xs font-medium uppercase tracking-wide text-ink-muted">{label}</p>
+        {icon ? <span aria-hidden="true" className="text-ink-faint">{icon}</span> : null}
       </div>
 
       {isLoading ? (
         <div className="space-y-2" data-testid={testId ? `${testId}-loading` : undefined}>
-          <span className="block h-7 w-28 animate-pulse rounded-lg bg-slate-700/60" />
-          <span className="block h-3 w-20 animate-pulse rounded bg-slate-700/40" />
+          <span className="block h-7 w-28 animate-pulse rounded-lg bg-surface-raised/60" />
+          <span className="block h-3 w-20 animate-pulse rounded bg-surface-raised/40" />
         </div>
       ) : (
         <div className="flex items-end justify-between gap-3">
           <div className="min-w-0">
-            <p className="tabular truncate text-2xl font-bold leading-tight text-white">{formatValue(value, unit)}</p>
+            <p className="tabular truncate text-2xl font-bold leading-tight text-ink">{formatValue(value, unit)}</p>
             <div className="mt-1 flex items-center gap-2">
               {hasDelta ? (
                 <span
@@ -138,26 +149,30 @@ export function MetricWidget({
                   {Math.abs(deltaPercent).toFixed(1)}%
                 </span>
               ) : (
-                <span className="text-[11px] text-slate-500">No comparison</span>
+                <span className="text-[11px] text-ink-faint">No comparison</span>
               )}
-              <span className="truncate text-[11px] text-slate-500">{deltaCaption}</span>
+              <span className="truncate text-[11px] text-ink-faint">{deltaCaption}</span>
             </div>
           </div>
 
           <div className="h-12 w-[120px] shrink-0" aria-hidden="true">
             {line ? (
-              <svg viewBox={`0 0 ${VIEWBOX_WIDTH} ${VIEWBOX_HEIGHT}`} preserveAspectRatio="none" className="size-full">
+              <svg
+                viewBox={`0 0 ${VIEWBOX_WIDTH} ${VIEWBOX_HEIGHT}`}
+                preserveAspectRatio="none"
+                className={cn('size-full', TREND_SPARK_COLOR[trend])}
+              >
                 <defs>
-                  <linearGradient id="metric-fill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#34d399" stopOpacity="0.35" />
-                    <stop offset="100%" stopColor="#34d399" stopOpacity="0" />
+                  <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="currentColor" stopOpacity="0.35" />
+                    <stop offset="100%" stopColor="currentColor" stopOpacity="0" />
                   </linearGradient>
                 </defs>
-                <path d={area} fill="url(#metric-fill)" />
+                <path d={area} fill={`url(#${gradientId})`} />
                 <path
                   d={line}
                   fill="none"
-                  stroke={trend === 'down' ? '#fb7185' : '#34d399'}
+                  stroke="currentColor"
                   strokeWidth="2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -168,13 +183,13 @@ export function MetricWidget({
                     cx={last.x}
                     cy={last.y}
                     r="2.5"
-                    fill={trend === 'down' ? '#fb7185' : '#34d399'}
+                    fill="currentColor"
                     vectorEffect="non-scaling-stroke"
                   />
                 ) : null}
               </svg>
             ) : (
-              <div className="flex size-full items-center justify-center text-[11px] text-slate-500">
+              <div className="flex size-full items-center justify-center text-[11px] text-ink-faint">
                 No data
               </div>
             )}

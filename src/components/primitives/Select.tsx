@@ -84,7 +84,7 @@ export function Select<TValue extends string>({
         htmlFor={selectId}
         className={cn(
           'mb-1.5 block text-sm font-medium',
-          error ? 'text-rose-300' : 'text-slate-300',
+          error ? 'text-danger-soft' : 'text-ink',
           hideLabel && 'sr-only'
         )}
       >
@@ -95,7 +95,7 @@ export function Select<TValue extends string>({
         {leadingIcon ? (
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-500"
+            className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink-faint"
           >
             {leadingIcon}
           </span>
@@ -112,12 +112,12 @@ export function Select<TValue extends string>({
           aria-describedby={describedBy.length > 0 ? describedBy : undefined}
           data-testid={testId}
           className={cn(
-            'w-full appearance-none rounded-xl border bg-slate-900/70 px-3.5 pr-10 text-slate-100 transition-colors',
-            'focus:border-emerald-400 focus:bg-slate-900 disabled:cursor-not-allowed disabled:opacity-60',
+            'w-full appearance-none rounded-xl border bg-canvas/70 px-3.5 pr-10 text-ink transition-colors',
+            'focus:border-brand focus:bg-canvas disabled:cursor-not-allowed disabled:opacity-60',
             FIELD_HEIGHTS[size],
             leadingIcon && 'pl-10',
-            isEmpty ? 'text-slate-500' : 'text-slate-100',
-            error ? 'border-rose-500/70' : 'border-slate-700 hover:border-slate-600',
+            isEmpty ? 'text-ink-faint' : 'text-ink',
+            error ? 'border-danger/70' : 'border-line hover:border-line-strong',
             className
           )}
         >
@@ -127,7 +127,7 @@ export function Select<TValue extends string>({
             </option>
           ) : null}
           {options.map((option) => (
-            <option key={option.value} value={option.value} disabled={option.disabled ?? false} className="bg-slate-900">
+            <option key={option.value} value={option.value} disabled={option.disabled ?? false} className="bg-canvas">
               {option.label}
             </option>
           ))}
@@ -135,16 +135,16 @@ export function Select<TValue extends string>({
 
         <ChevronDown
           aria-hidden="true"
-          className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-slate-400"
+          className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-ink-muted"
         />
       </div>
 
       {error ? (
-        <p id={errorId} role="alert" className="mt-1.5 text-xs font-medium text-rose-300">
+        <p id={errorId} role="alert" className="mt-1.5 text-xs font-medium text-danger-soft">
           {error}
         </p>
       ) : helperText ? (
-        <p id={helperId} className="mt-1.5 text-xs text-slate-500">
+        <p id={helperId} className="mt-1.5 text-xs text-ink-faint">
           {helperText}
         </p>
       ) : null}

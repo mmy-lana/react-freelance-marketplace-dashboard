@@ -14,24 +14,24 @@ const SIZE_STYLES: Record<AvatarSize, string> = {
 };
 
 const MONOGRAM_TONES: Record<AvatarSize, string> = {
-  xs: 'from-slate-600 to-slate-800',
-  sm: 'from-emerald-600/80 to-slate-800',
-  md: 'from-emerald-500/70 to-slate-800',
-  lg: 'from-emerald-500/60 to-slate-800',
-  xl: 'from-emerald-400/50 to-slate-800',
+  xs: 'from-line-strong to-surface',
+  sm: 'from-brand-fill/80 to-surface',
+  md: 'from-brand/70 to-surface',
+  lg: 'from-brand/60 to-surface',
+  xl: 'from-brand/50 to-surface',
 };
 
 const LEVEL_RING_STYLES: Record<SellerLevel, string> = {
-  new_seller: 'ring-slate-600',
-  level_one: 'ring-sky-400/70',
-  level_two: 'ring-emerald-400/80',
-  top_rated: 'ring-amber-400/80',
+  new_seller: 'ring-line-strong',
+  level_one: 'ring-info/70',
+  level_two: 'ring-brand/80',
+  top_rated: 'ring-accent/80',
 };
 
 const PRESENCE_STYLES: Record<PresenceStatus, string> = {
-  online: 'bg-emerald-400',
-  away: 'bg-amber-400',
-  offline: 'bg-slate-500',
+  online: 'bg-success',
+  away: 'bg-accent',
+  offline: 'bg-line-strong',
 };
 
 const PRESENCE_LABELS: Record<PresenceStatus, string> = {
@@ -68,6 +68,12 @@ export interface AvatarProps {
   presence?: PresenceStatus;
   className?: string;
   testId?: string;
+  /**
+   * Renders the avatar as decoration. Use it inside a control whose own text
+   * already names the seller, so the image does not add a second, conflicting
+   * accessible name (`label-content-name-mismatch`).
+   */
+  decorative?: boolean;
 }
 
 /**
@@ -82,6 +88,7 @@ export function Avatar({
   presence,
   className,
   testId,
+  decorative = false,
 }: AvatarProps): React.JSX.Element {
   const [hasImageError, setHasImageError] = useState(false);
   const showImage = typeof src === 'string' && src.length > 0 && !hasImageError;
@@ -90,13 +97,14 @@ export function Avatar({
     <span
       data-testid={testId}
       className={cn('relative inline-flex shrink-0', className)}
-      title={name}
+      title={decorative ? undefined : name}
     >
       <span
-        role="img"
-        aria-label={`${name} avatar`}
+        role={decorative ? undefined : 'img'}
+        aria-label={decorative ? undefined : `${name} avatar`}
+        aria-hidden={decorative ? true : undefined}
         className={cn(
-          'inline-flex items-center justify-center overflow-hidden rounded-full bg-gradient-to-br font-semibold text-white ring-2',
+          'inline-flex items-center justify-center overflow-hidden rounded-full bg-gradient-to-br font-semibold text-ink ring-2',
           MONOGRAM_TONES[size],
           level ? LEVEL_RING_STYLES[level] : 'ring-transparent',
           SIZE_STYLES[size]
@@ -119,10 +127,11 @@ export function Avatar({
       </span>
       {presence ? (
         <span
-          aria-label={PRESENCE_LABELS[presence]}
-          role="img"
+          aria-label={decorative ? undefined : PRESENCE_LABELS[presence]}
+          aria-hidden={decorative ? true : undefined}
+          role={decorative ? undefined : 'img'}
           className={cn(
-            'absolute bottom-0 right-0 size-3 rounded-full ring-2 ring-slate-900',
+            'absolute bottom-0 right-0 size-3 rounded-full ring-2 ring-line',
             PRESENCE_STYLES[presence]
           )}
         />

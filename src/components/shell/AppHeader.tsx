@@ -114,7 +114,7 @@ export function AppHeader({ activeView, onNavigate, className }: AppHeaderProps)
     <header
       data-testid="app-header"
       className={cn(
-        'sticky top-0 z-50 border-b border-slate-800 bg-slate-900/95 backdrop-blur supports-[backdrop-filter]:bg-slate-900/80',
+        'sticky top-0 z-50 border-b border-line bg-canvas/95 backdrop-blur supports-[backdrop-filter]:bg-canvas/80',
         className
       )}
     >
@@ -125,10 +125,10 @@ export function AppHeader({ activeView, onNavigate, className }: AppHeaderProps)
           data-testid="brand-home"
           className="flex min-h-[44px] shrink-0 items-center gap-2 rounded-lg pr-1"
         >
-          <span className="flex size-8 items-center justify-center rounded-lg bg-emerald-500 text-lg font-bold text-slate-950">
+          <span className="flex size-8 items-center justify-center rounded-lg bg-brand text-lg font-bold text-brand-ink">
             F
           </span>
-          <span className="text-lg font-bold tracking-tight text-white">GigHub</span>
+          <span className="text-lg font-bold tracking-tight text-ink">GigHub</span>
         </button>
 
         <nav aria-label="Primary" data-testid="header-nav" className="hidden min-w-0 md:block">
@@ -142,7 +142,7 @@ export function AppHeader({ activeView, onNavigate, className }: AppHeaderProps)
                   data-testid={`nav-${item.id}`}
                   className={cn(
                     'inline-flex min-h-[44px] items-center rounded-lg px-2.5 text-[13px] font-medium transition-colors lg:px-3 lg:text-sm',
-                    activeView === item.id ? 'bg-slate-800 text-emerald-300' : 'text-slate-400 hover:bg-slate-800/70 hover:text-slate-200'
+                    activeView === item.id ? 'bg-surface text-brand-soft' : 'text-ink-muted hover:bg-surface/70 hover:text-ink'
                   )}
                 >
                   {item.label}
@@ -175,16 +175,21 @@ export function AppHeader({ activeView, onNavigate, className }: AppHeaderProps)
               type="button"
               aria-expanded={isNotificationsOpen}
               aria-haspopup="dialog"
-              aria-label={`Notifications (${unreadNotificationCount} unread)`}
               data-testid="notifications-button"
               onClick={() => setIsNotificationsOpen((open) => !open)}
-              className="relative inline-flex size-11 items-center justify-center rounded-lg text-slate-300 transition-colors hover:bg-slate-800 hover:text-slate-100"
+              className="relative inline-flex size-11 items-center justify-center rounded-lg text-ink transition-colors hover:bg-surface hover:text-ink"
             >
               <Bell aria-hidden="true" className="size-5" />
+              {/*
+                The unread count is rendered by the badge below, so the button
+                names itself from that same text instead of an aria-label that
+                would disagree with it (axe: label-content-name-mismatch).
+              */}
+              <span className="sr-only">Notifications</span>
               {unreadNotificationCount > 0 ? (
                 <span
                   data-testid="notifications-count"
-                  className="tabular absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-emerald-500 px-1 text-[10px] font-bold text-slate-950"
+                  className="tabular absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand px-1 text-[10px] font-bold text-brand-ink"
                 >
                   {unreadNotificationCount}
                 </span>
@@ -196,22 +201,22 @@ export function AppHeader({ activeView, onNavigate, className }: AppHeaderProps)
                 role="dialog"
                 aria-label="Notifications"
                 data-testid="notifications-popover"
-                className="absolute right-0 top-12 z-50 w-[min(22rem,calc(100vw-2rem))] animate-fade-in rounded-2xl border border-slate-700 bg-slate-900 shadow-2xl shadow-slate-950/60"
+                className="absolute right-0 top-12 z-50 w-[min(22rem,calc(100vw-2rem))] animate-fade-in rounded-2xl border border-line bg-canvas shadow-2xl shadow-canvas-deep/60"
               >
-                <div className="flex items-center justify-between gap-2 border-b border-slate-800 px-4 py-3">
-                  <h2 className="text-sm font-semibold text-white">Notifications</h2>
+                <div className="flex items-center justify-between gap-2 border-b border-line px-4 py-3">
+                  <h2 className="text-sm font-semibold text-ink">Notifications</h2>
                   <button
                     type="button"
                     onClick={markNotificationsRead}
                     data-testid="notifications-mark-read"
-                    className="inline-flex min-h-[44px] items-center rounded-lg px-2 text-xs font-medium text-emerald-300 hover:bg-emerald-500/10"
+                    className="inline-flex min-h-[44px] items-center rounded-lg px-2 text-xs font-medium text-brand-soft hover:bg-brand/10"
                   >
                     Mark all read
                   </button>
                 </div>
                 <ul className="max-h-80 overflow-y-auto" data-testid="notifications-list">
                   {notifications.length === 0 ? (
-                    <li className="px-4 py-8 text-center text-xs text-slate-500">You are all caught up.</li>
+                    <li className="px-4 py-8 text-center text-xs text-ink-faint">You are all caught up.</li>
                   ) : (
                     notifications.map((notification) => (
                       <li
@@ -219,15 +224,15 @@ export function AppHeader({ activeView, onNavigate, className }: AppHeaderProps)
                         data-testid="notification-item"
                         data-read={notification.isRead ? 'true' : 'false'}
                         className={cn(
-                          'flex gap-3 border-b border-slate-800/70 px-4 py-3 last:border-b-0',
-                          notification.isRead ? 'opacity-70' : 'bg-emerald-500/5'
+                          'flex gap-3 border-b border-line/70 px-4 py-3 last:border-b-0',
+                          notification.isRead ? 'opacity-70' : 'bg-brand/5'
                         )}
                       >
                         <span
                           aria-hidden="true"
                           data-testid="notification-icon"
                           data-notification-kind={notification.kind}
-                          className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-slate-800 text-slate-300"
+                          className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-surface text-ink"
                         >
                           {(() => {
                             const Icon = NOTIFICATION_ICONS[notification.kind];
@@ -235,9 +240,9 @@ export function AppHeader({ activeView, onNavigate, className }: AppHeaderProps)
                           })()}
                         </span>
                         <div className="min-w-0">
-                          <p className="truncate text-sm font-medium text-slate-100">{notification.title}</p>
-                          <p className="line-clamp-2 text-xs text-slate-400">{notification.body}</p>
-                          <p className="mt-1 text-[11px] text-slate-500">{formatRelativeTime(notification.createdAt)}</p>
+                          <p className="truncate text-sm font-medium text-ink">{notification.title}</p>
+                          <p className="line-clamp-2 text-xs text-ink-muted">{notification.body}</p>
+                          <p className="mt-1 text-[11px] text-ink-faint">{formatRelativeTime(notification.createdAt)}</p>
                         </div>
                       </li>
                     ))
@@ -247,7 +252,7 @@ export function AppHeader({ activeView, onNavigate, className }: AppHeaderProps)
             ) : null}
           </div>
 
-          <div className="flex shrink-0 items-center rounded-lg border border-slate-700 p-0.5" role="group" aria-label="Marketplace mode">
+          <div className="flex shrink-0 items-center rounded-lg border border-line p-0.5" role="group" aria-label="Marketplace mode">
             {MODE_OPTIONS.map((mode) => (
               <button
                 key={mode.id}
@@ -261,7 +266,7 @@ export function AppHeader({ activeView, onNavigate, className }: AppHeaderProps)
                   // 44px keeps the switcher a valid touch target on phones, where
                   // it is the only way to change persona.
                   'inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-md px-2 text-xs font-semibold transition-colors lg:px-3',
-                  sellerMode === mode.id ? 'bg-emerald-500 text-slate-950' : 'text-slate-400 hover:text-slate-200'
+                  sellerMode === mode.id ? 'bg-brand text-brand-ink' : 'text-ink-muted hover:text-ink'
                 )}
               >
                 {mode.id === 'seller' ? (
@@ -274,31 +279,43 @@ export function AppHeader({ activeView, onNavigate, className }: AppHeaderProps)
             ))}
           </div>
 
+          {/*
+            No aria-label here: the visible name, tier and rating already name
+            this control, and the avatar is decoration. An aria-label would
+            replace that text instead of extending it.
+          */}
           <button
             type="button"
             onClick={() => onNavigate('profile')}
             data-testid="seller-avatar"
-            aria-label={`Open ${currentUser.displayName} profile`}
             className="inline-flex min-h-[44px] items-center gap-2 rounded-lg px-1"
           >
-            <Avatar src={currentUser.avatarUrl} name={currentUser.displayName} size="sm" level={currentUser.level} presence="online" />
+            <Avatar
+              src={currentUser.avatarUrl}
+              name={currentUser.displayName}
+              size="sm"
+              level={currentUser.level}
+              presence="online"
+              decorative
+            />
             <span className="hidden min-w-0 text-left lg:block">
-              <span className="block max-w-[9rem] truncate text-sm font-medium text-slate-100">
+              <span className="block max-w-[9rem] truncate text-sm font-medium text-ink">
                 {currentUser.displayName}
               </span>
-              <span className="flex items-center gap-1 text-[11px] text-slate-500">
+              <span className="flex items-center gap-1 text-[11px] text-ink-faint">
                 {SELLER_LEVEL_LABELS[currentUser.level]}
                 <span aria-hidden="true">·</span>
                 <Star aria-hidden="true" className="size-3 fill-current" />
                 <span className="tabular">{currentUser.rating.toFixed(2)}</span>
               </span>
             </span>
+            <span className="sr-only">Open {currentUser.displayName} profile</span>
           </button>
         </div>
       </div>
 
       {isSellerMode ? (
-        <div className="mx-auto hidden max-w-7xl items-center justify-between gap-3 border-t border-slate-800/70 px-4 py-2 sm:px-6 lg:flex">
+        <div className="mx-auto hidden max-w-7xl items-center justify-between gap-3 border-t border-line/70 px-4 py-2 sm:px-6 lg:flex">
           <div className="flex items-center gap-2">
             <SellerLevelBadge level={currentUser.level} size="md" />
             <Badge tone="neutral" size="md">
@@ -315,7 +332,7 @@ export function AppHeader({ activeView, onNavigate, className }: AppHeaderProps)
                 type="button"
                 onClick={() => onNavigate(quick.id)}
                 data-testid={`quick-${quick.id}`}
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium text-slate-400 transition-colors hover:bg-slate-800 hover:text-slate-200"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium text-ink-muted transition-colors hover:bg-surface hover:text-ink"
               >
                 <quick.icon aria-hidden="true" className="size-3.5" />
                 {quick.label}

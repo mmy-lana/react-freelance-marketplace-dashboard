@@ -13,9 +13,9 @@ import { formatDeliveryDays } from '../../utils/date';
 const FEATURED_TIER: PackageTier = 'standard';
 
 const TIER_ACCENTS: Record<PackageTier, string> = {
-  basic: 'border-slate-600/70',
-  standard: 'border-emerald-400/70 ring-1 ring-emerald-400/30',
-  premium: 'border-amber-400/60',
+  basic: 'border-line-strong/70',
+  standard: 'border-brand/70 ring-1 ring-brand/30',
+  premium: 'border-accent/60',
 };
 
 export interface PackageTierMatrixProps {
@@ -47,36 +47,36 @@ function TierColumn({
   return (
     <div
       className={cn(
-        'flex h-full w-[78vw] max-w-[320px] shrink-0 snap-center flex-col rounded-2xl border bg-slate-800/50 p-4 transition-colors sm:w-auto sm:max-w-none sm:basis-0',
+        'flex h-full w-[78vw] max-w-[320px] shrink-0 snap-center flex-col rounded-2xl border bg-surface/50 p-4 transition-colors sm:w-auto sm:max-w-none sm:basis-0',
         TIER_ACCENTS[gigPackage.tier],
-        selected && 'border-emerald-400'
+        selected && 'border-brand'
       )}
       data-testid={`tier-${gigPackage.tier}`}
       data-selected={selected ? 'true' : 'false'}
     >
       <div className="flex items-center justify-between gap-2">
-        <h4 className="text-sm font-semibold uppercase tracking-wide text-slate-300">
+        <h4 className="text-sm font-semibold uppercase tracking-wide text-ink">
           {PACKAGE_TIER_LABELS[gigPackage.tier]}
         </h4>
         {isFeatured ? (
-          <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-300">
+          <span className="inline-flex items-center gap-1 rounded-full border border-brand/40 bg-brand/10 px-2 py-0.5 text-[11px] font-medium text-brand-soft">
             <Sparkles aria-hidden="true" className="size-3" />
             Most popular
           </span>
         ) : null}
       </div>
 
-      <p className="mt-1 text-sm text-slate-400">{gigPackage.title}</p>
-      <p className="tabular mt-3 text-2xl font-bold text-white">{formatCentsToUsd(gigPackage.priceCents)}</p>
-      <p className="mt-1 text-xs leading-relaxed text-slate-400">{gigPackage.description}</p>
+      <p className="mt-1 text-sm text-ink-muted">{gigPackage.title}</p>
+      <p className="tabular mt-3 text-2xl font-bold text-ink">{formatCentsToUsd(gigPackage.priceCents)}</p>
+      <p className="mt-1 text-xs leading-relaxed text-ink-muted">{gigPackage.description}</p>
 
       <dl className="mt-4 grid grid-cols-2 gap-2 text-xs">
-        <div className="flex items-center gap-1.5 rounded-lg bg-slate-900/60 px-2.5 py-2 text-slate-300">
-          <Clock3 aria-hidden="true" className="size-3.5 text-emerald-400" />
+        <div className="flex items-center gap-1.5 rounded-lg bg-canvas/60 px-2.5 py-2 text-ink">
+          <Clock3 aria-hidden="true" className="size-3.5 text-brand" />
           <span className="tabular">{formatDeliveryDays(gigPackage.deliveryDays)}</span>
         </div>
-        <div className="flex items-center gap-1.5 rounded-lg bg-slate-900/60 px-2.5 py-2 text-slate-300">
-          <RefreshCcw aria-hidden="true" className="size-3.5 text-emerald-400" />
+        <div className="flex items-center gap-1.5 rounded-lg bg-canvas/60 px-2.5 py-2 text-ink">
+          <RefreshCcw aria-hidden="true" className="size-3.5 text-brand" />
           <span className="tabular">
             {gigPackage.revisions} revision{gigPackage.revisions === 1 ? '' : 's'}
           </span>
@@ -85,11 +85,11 @@ function TierColumn({
 
       <ul className="mt-4 space-y-2">
         {gigPackage.features.length === 0 ? (
-          <li className="text-xs italic text-slate-500">No features listed for this tier.</li>
+          <li className="text-xs italic text-ink-faint">No features listed for this tier.</li>
         ) : (
           gigPackage.features.map((feature) => (
-            <li key={feature} className="flex items-start gap-2 text-sm text-slate-300">
-              <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-emerald-400" />
+            <li key={feature} className="flex items-start gap-2 text-sm text-ink">
+              <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-success" />
               <span>{feature}</span>
             </li>
           ))
@@ -104,8 +104,8 @@ function TierColumn({
           className={cn(
             'mt-5 inline-flex min-h-[48px] w-full items-center justify-center rounded-xl px-4 text-sm font-semibold transition-colors',
             selected
-              ? 'bg-emerald-500 text-slate-950 hover:bg-emerald-400'
-              : 'border border-slate-600 text-slate-200 hover:border-emerald-400 hover:text-emerald-300'
+              ? 'bg-brand text-brand-ink hover:bg-brand'
+              : 'border border-line-strong text-ink hover:border-brand hover:text-brand-soft'
           )}
         >
           {selected ? 'Selected' : `Choose ${PACKAGE_TIER_LABELS[gigPackage.tier]}`}
@@ -150,7 +150,7 @@ export function PackageTierMatrix({
             />
           ))}
         </div>
-        <p className="mt-2 text-center text-xs text-slate-500 md:hidden">Swipe to compare tiers</p>
+        <p className="mt-2 text-center text-xs text-ink-faint md:hidden">Swipe to compare tiers</p>
       </div>
 
       {/* Tablet + desktop: three column grid. */}

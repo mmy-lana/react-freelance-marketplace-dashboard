@@ -1,5 +1,5 @@
 import { Paperclip, RefreshCcw, Send, Upload } from 'lucide-react';
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useId, useMemo, useRef, useState } from 'react';
 import { CountdownClock } from '../compound/CountdownClock';
 import { OrderCardItem } from '../compound/OrderCardItem';
 import { OrderRowItem } from '../compound/OrderRowItem';
@@ -87,6 +87,7 @@ export function OrderManagementQueue({
   const [pendingFiles, setPendingFiles] = useState<DeliveryFileInput[]>([]);
   const [deliveryError, setDeliveryError] = useState<string | undefined>(undefined);
   const [expandedOrderId, setExpandedOrderId] = useState<string | null>(null);
+  const panelId = useId();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   // Persona partition: a seller never sees a purchase and a buyer never sees
@@ -243,8 +244,8 @@ export function OrderManagementQueue({
     >
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-base font-semibold text-white">{heading}</h2>
-          <p className="text-xs text-slate-400">
+          <h2 className="text-base font-semibold text-ink">{heading}</h2>
+          <p className="text-xs text-ink-muted">
             <span className="tabular" data-testid="queue-count">
               {visibleOrders.length}
             </span>{' '}
@@ -260,101 +261,112 @@ export function OrderManagementQueue({
             activeId={activeTab}
             onChange={setActiveTab}
             ariaLabel="Order status filter"
+            panelId={panelId}
             size="sm"
             testId="queue-tabs"
           />
         )}
       </div>
 
-      {visibleOrders.length === 0 ? (
-        <div
-          data-testid="queue-empty-state"
-          className="flex flex-col items-center gap-2 rounded-2xl border border-dashed border-slate-700 bg-slate-800/30 px-6 py-12 text-center"
-        >
-          <Send aria-hidden="true" className="size-9 text-slate-600" />
-          <h3 className="text-sm font-semibold text-white">Nothing in this queue</h3>
-          <p className="max-w-sm text-xs text-slate-400">
-            {audience === 'seller'
-              ? 'Orders appear here as soon as a buyer purchases one of your gigs.'
-              : 'Orders appear here as soon as you purchase a gig from the marketplace.'}
-          </p>
-        </div>
-      ) : (
-        <>
-          <div className="hidden overflow-x-auto rounded-2xl border border-slate-700/70 md:block">
-            <table className="w-full min-w-[720px] border-collapse">
-              <caption className="sr-only">Orders matching the selected status filter</caption>
-              <thead>
-                <tr className="border-b border-slate-700/70 text-left text-xs uppercase tracking-wide text-slate-500">
-                  <th scope="col" className="px-3 py-3 font-medium">
-                    Order
-                  </th>
-                  <th scope="col" className="hidden px-3 py-3 font-medium xl:table-cell">
-                    Buyer
-                  </th>
-                  <th scope="col" className="hidden px-3 py-3 font-medium lg:table-cell">
-                    Started
-                  </th>
-                  <th scope="col" className="px-3 py-3 font-medium">
-                    Status
-                  </th>
-                  <th scope="col" className="px-3 py-3 font-medium">
-                    Amount
-                  </th>
-                  <th scope="col" className="px-3 py-3 font-medium">
-                    Deadline
-                  </th>
-                  <th scope="col" className="px-3 py-3 text-right font-medium">
-                    Action
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {visibleOrders.map((order) => (
-                  <OrderRowItem
-                    key={order.id}
-                    order={order}
-                    audience={audience}
-                    counterpartyName={counterpartyFor(order)}
-                    onTransition={handleTransition}
-                    onRequestRevision={openRevisionDialog}
-                    onOpen={() => setExpandedOrderId(order.id)}
-                  />
-                ))}
-              </tbody>
-            </table>
+      {/*
+        The status tabs filter this region in place. Rendering it as a real
+        `tabpanel` keeps `aria-controls` pointing at an element that exists.
+      */}
+      <div
+        role={hideTabs ? undefined : 'tabpanel'}
+        id={hideTabs ? undefined : panelId}
+        aria-labelledby={hideTabs ? undefined : `tab-${activeTab}`}
+      >
+        {visibleOrders.length === 0 ? (
+          <div
+            data-testid="queue-empty-state"
+            className="flex flex-col items-center gap-2 rounded-2xl border border-dashed border-line bg-surface/30 px-6 py-12 text-center"
+          >
+            <Send aria-hidden="true" className="size-9 text-ink-faint" />
+            <h3 className="text-sm font-semibold text-ink">Nothing in this queue</h3>
+            <p className="max-w-sm text-xs text-ink-muted">
+              {audience === 'seller'
+                ? 'Orders appear here as soon as a buyer purchases one of your gigs.'
+                : 'Orders appear here as soon as you purchase a gig from the marketplace.'}
+            </p>
           </div>
+        ) : (
+          <>
+            <div className="hidden overflow-x-auto rounded-2xl border border-line/70 md:block">
+              <table className="w-full min-w-[720px] border-collapse">
+                <caption className="sr-only">Orders matching the selected status filter</caption>
+                <thead>
+                  <tr className="border-b border-line/70 text-left text-xs uppercase tracking-wide text-ink-faint">
+                    <th scope="col" className="px-3 py-3 font-medium">
+                      Order
+                    </th>
+                    <th scope="col" className="hidden px-3 py-3 font-medium xl:table-cell">
+                      Buyer
+                    </th>
+                    <th scope="col" className="hidden px-3 py-3 font-medium lg:table-cell">
+                      Started
+                    </th>
+                    <th scope="col" className="px-3 py-3 font-medium">
+                      Status
+                    </th>
+                    <th scope="col" className="px-3 py-3 font-medium">
+                      Amount
+                    </th>
+                    <th scope="col" className="px-3 py-3 font-medium">
+                      Deadline
+                    </th>
+                    <th scope="col" className="px-3 py-3 text-right font-medium">
+                      Action
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {visibleOrders.map((order) => (
+                    <OrderRowItem
+                      key={order.id}
+                      order={order}
+                      audience={audience}
+                      counterpartyName={counterpartyFor(order)}
+                      onTransition={handleTransition}
+                      onRequestRevision={openRevisionDialog}
+                      onOpen={() => setExpandedOrderId(order.id)}
+                    />
+                  ))}
+                </tbody>
+              </table>
+            </div>
 
-          <div className="space-y-3 md:hidden">
-            {visibleOrders.map((order) => (
-              <OrderCardItem
-                key={order.id}
-                order={order}
+            <div className="space-y-3 md:hidden">
+              {visibleOrders.map((order) => (
+                <OrderCardItem
+                  key={order.id}
+                  order={order}
+                  audience={audience}
+                  counterpartyName={counterpartyFor(order)}
+                  onTransition={handleTransition}
+                  onRequestRevision={openRevisionDialog}
+                  onOpen={() => setExpandedOrderId(order.id)}
+                />
+              ))}
+            </div>
+
+            {expandedOrderId ? (
+              <OrderDetailPanel
+                order={visibleOrders.find((order) => order.id === expandedOrderId) ?? null}
                 audience={audience}
-                counterpartyName={counterpartyFor(order)}
-                onTransition={handleTransition}
+                counterpartyName={
+                  visibleOrders.find((order) => order.id === expandedOrderId)
+                    ? counterpartyFor(visibleOrders.find((order) => order.id === expandedOrderId) as OrderItem)
+                    : undefined
+                }
+                onClose={() => setExpandedOrderId(null)}
                 onRequestRevision={openRevisionDialog}
-                onOpen={() => setExpandedOrderId(order.id)}
+                onTransition={handleTransition}
               />
-            ))}
-          </div>
-
-          {expandedOrderId ? (
-            <OrderDetailPanel
-              order={visibleOrders.find((order) => order.id === expandedOrderId) ?? null}
-              audience={audience}
-              counterpartyName={
-                visibleOrders.find((order) => order.id === expandedOrderId)
-                  ? counterpartyFor(visibleOrders.find((order) => order.id === expandedOrderId) as OrderItem)
-                  : undefined
-              }
-              onClose={() => setExpandedOrderId(null)}
-              onRequestRevision={openRevisionDialog}
-              onTransition={handleTransition}
-            />
-          ) : null}
-        </>
-      )}
+            ) : null}
+          </>
+        )}
+      </div>
 
       <Modal
         isOpen={deliveryOrder !== null}
@@ -392,12 +404,12 @@ export function OrderManagementQueue({
           <div>
             <label
               htmlFor="delivery-files"
-              className="mb-1.5 block text-sm font-medium text-slate-300"
+              className="mb-1.5 block text-sm font-medium text-ink"
             >
               Attach delivery files
             </label>
-            <div className="rounded-xl border border-dashed border-slate-600 bg-slate-900/60 p-4 text-center">
-              <Upload aria-hidden="true" className="mx-auto mb-2 size-6 text-slate-500" />
+            <div className="rounded-xl border border-dashed border-line-strong bg-canvas/60 p-4 text-center">
+              <Upload aria-hidden="true" className="mx-auto mb-2 size-6 text-ink-faint" />
               <input
                 id="delivery-files"
                 data-testid="delivery-file-input"
@@ -405,7 +417,7 @@ export function OrderManagementQueue({
                 type="file"
                 multiple
                 onChange={(event) => handleFileSelection(event.target.files)}
-                className="block w-full text-xs text-slate-400 file:mr-3 file:min-h-[44px] file:rounded-lg file:border-0 file:bg-slate-700 file:px-4 file:text-sm file:font-medium file:text-slate-100"
+                className="block w-full text-xs text-ink-muted file:mr-3 file:min-h-[44px] file:rounded-lg file:border-0 file:bg-surface-raised file:px-4 file:text-sm file:font-medium file:text-ink"
               />
             </div>
           </div>
@@ -419,7 +431,7 @@ export function OrderManagementQueue({
                     key={file.name}
                     className={cn(
                       'flex items-center justify-between gap-3 rounded-lg border px-3 py-2 text-xs',
-                      mimeAllowed ? 'border-slate-700 bg-slate-800/60 text-slate-300' : 'border-rose-500/50 bg-rose-500/10 text-rose-200'
+                      mimeAllowed ? 'border-line bg-surface/60 text-ink' : 'border-danger/50 bg-danger/10 text-danger-soft'
                     )}
                   >
                     <span className="flex min-w-0 items-center gap-2">
@@ -434,11 +446,11 @@ export function OrderManagementQueue({
               })}
             </ul>
           ) : (
-            <p className="text-xs text-slate-500">No files selected yet.</p>
+            <p className="text-xs text-ink-faint">No files selected yet.</p>
           )}
 
           {deliveryError ? (
-            <p role="alert" data-testid="delivery-error" className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs text-rose-200">
+            <p role="alert" data-testid="delivery-error" className="rounded-xl border border-danger/40 bg-danger/10 px-3 py-2 text-xs text-danger-soft">
               {deliveryError}
             </p>
           ) : null}
@@ -473,7 +485,7 @@ export function OrderManagementQueue({
         }
       >
         <div className="space-y-3">
-          <label htmlFor="revision-note" className="block text-sm font-medium text-slate-300">
+          <label htmlFor="revision-note" className="block text-sm font-medium text-ink">
             What needs to change?
           </label>
           <textarea
@@ -484,12 +496,12 @@ export function OrderManagementQueue({
             rows={4}
             placeholder="Tighten the cache headers on the /orders endpoint and re-run the load test."
             className={cn(
-              'w-full rounded-xl border bg-slate-900/70 px-3.5 py-3 text-sm text-slate-100 placeholder:text-slate-500',
-              revisionError ? 'border-rose-500/70' : 'border-slate-700'
+              'w-full rounded-xl border bg-canvas/70 px-3.5 py-3 text-sm text-ink placeholder:text-ink-faint',
+              revisionError ? 'border-danger/70' : 'border-line'
             )}
           />
           {revisionError ? (
-            <p role="alert" data-testid="revision-error" className="text-xs text-rose-300">
+            <p role="alert" data-testid="revision-error" className="text-xs text-danger-soft">
               {revisionError}
             </p>
           ) : null}
@@ -529,9 +541,9 @@ export function OrderManagementQueue({
             <div key={requirement.id}>
               <label
                 htmlFor={`requirement-${requirement.id}`}
-                className="mb-1.5 block text-sm font-medium text-slate-300"
+                className="mb-1.5 block text-sm font-medium text-ink"
               >
-                <span className="tabular mr-1.5 text-slate-500">{index + 1}.</span>
+                <span className="tabular mr-1.5 text-ink-faint">{index + 1}.</span>
                 {requirement.question}
               </label>
               <textarea
@@ -542,12 +554,12 @@ export function OrderManagementQueue({
                 onChange={(event) =>
                   setRequirementDrafts((previous) => ({ ...previous, [requirement.id]: event.target.value }))
                 }
-                className="w-full rounded-xl border border-slate-700 bg-slate-900/70 px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-500"
+                className="w-full rounded-xl border border-line bg-canvas/70 px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-faint"
               />
             </div>
           ))}
           {requirementsError ? (
-            <p role="alert" data-testid="requirements-error" className="text-xs text-rose-300">
+            <p role="alert" data-testid="requirements-error" className="text-xs text-danger-soft">
               {requirementsError}
             </p>
           ) : null}
@@ -592,19 +604,19 @@ function OrderDetailPanel({
     <div
       data-testid="order-detail-panel"
       data-audience={audience}
-      className="mt-4 rounded-2xl border border-slate-700/70 bg-slate-800/40 p-4 sm:p-5"
+      className="mt-4 rounded-2xl border border-line/70 bg-surface/40 p-4 sm:p-5"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="tabular text-sm font-semibold text-white">{order.orderNumber}</h3>
+            <h3 className="tabular text-sm font-semibold text-ink">{order.orderNumber}</h3>
             <Badge tone="neutral" size="sm">
               {ORDER_STATUS_LABELS[order.status]}
             </Badge>
             <CountdownClock dueDateIsoString={order.dueDate} status={order.status} size="sm" />
           </div>
-          <p className="mt-1 text-sm text-slate-300">{order.gigTitle}</p>
-          <p className="mt-0.5 text-xs text-slate-500">
+          <p className="mt-1 text-sm text-ink">{order.gigTitle}</p>
+          <p className="mt-0.5 text-xs text-ink-faint">
             {audience === 'seller' ? 'Buyer' : 'Seller'}: {counterpartyName ?? 'Unknown'}
           </p>
         </div>
@@ -615,22 +627,22 @@ function OrderDetailPanel({
 
       <div className="mt-4 grid gap-5 lg:grid-cols-2">
         <div>
-          <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">Timeline</h4>
+          <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-faint">Timeline</h4>
           <OrderTimelineTracker status={order.status} milestones={order.milestones} />
         </div>
 
         <div>
-          <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
+          <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-faint">
             {audience === 'seller' ? 'Buyer requirements' : 'Your requirements'}
           </h4>
           {order.requirements.length === 0 ? (
-            <p className="text-xs text-slate-500">No requirements were raised for this order.</p>
+            <p className="text-xs text-ink-faint">No requirements were raised for this order.</p>
           ) : (
             <ul className="space-y-2">
               {order.requirements.map((requirement) => (
-                <li key={requirement.id} className="rounded-lg border border-slate-700/70 bg-slate-900/60 px-3 py-2">
-                  <p className="text-xs font-medium text-slate-200">{requirement.question}</p>
-                  <p className={cn('mt-1 text-xs', requirement.isAnswered ? 'text-slate-400' : 'text-amber-300')}>
+                <li key={requirement.id} className="rounded-lg border border-line/70 bg-canvas/60 px-3 py-2">
+                  <p className="text-xs font-medium text-ink">{requirement.question}</p>
+                  <p className={cn('mt-1 text-xs', requirement.isAnswered ? 'text-ink-muted' : 'text-accent-soft')}>
                     {requirement.isAnswered
                       ? requirement.answerText
                       : audience === 'seller'
@@ -646,16 +658,16 @@ function OrderDetailPanel({
 
       {order.deliveryFiles.length > 0 ? (
         <div className="mt-4">
-          <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">Delivered files</h4>
+          <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-faint">Delivered files</h4>
           <ul className="grid gap-2 sm:grid-cols-2" data-testid="order-delivery-files">
             {order.deliveryFiles.map((file) => (
               <li
                 key={`${file.name}-${file.sizeBytes}`}
-                className="flex min-w-0 items-center gap-2 rounded-lg border border-slate-700/70 bg-slate-900/60 px-3 py-2"
+                className="flex min-w-0 items-center gap-2 rounded-lg border border-line/70 bg-canvas/60 px-3 py-2"
               >
-                <Paperclip aria-hidden="true" className="size-3.5 shrink-0 text-slate-500" />
-                <span className="truncate text-xs text-slate-300">{file.name}</span>
-                <span className="tabular ml-auto shrink-0 text-[11px] text-slate-500">
+                <Paperclip aria-hidden="true" className="size-3.5 shrink-0 text-ink-faint" />
+                <span className="truncate text-xs text-ink">{file.name}</span>
+                <span className="tabular ml-auto shrink-0 text-[11px] text-ink-faint">
                   {(file.sizeBytes / 1024 / 1024).toFixed(2)}MB
                 </span>
               </li>
@@ -664,11 +676,11 @@ function OrderDetailPanel({
         </div>
       ) : null}
 
-      <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-800 pt-4">
+      <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-line pt-4">
         <Badge tone="info" size="md">
           {formatDeliveryDays(deliveryWindowDays(order))} turnaround
         </Badge>
-        <span className="text-xs text-slate-500">Updated {formatRelativeTime(order.updatedAt)}</span>
+        <span className="text-xs text-ink-faint">Updated {formatRelativeTime(order.updatedAt)}</span>
         {showRevision ? (
           <Button
             variant="outline"

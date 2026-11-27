@@ -33,17 +33,17 @@ export interface ToastContextValue {
 const ToastContext = createContext<ToastContextValue | null>(null);
 
 const TONE_STYLES: Record<ToastTone, string> = {
-  success: 'border-emerald-500/50 bg-emerald-950/90 text-emerald-100',
-  error: 'border-rose-500/50 bg-rose-950/90 text-rose-100',
-  warning: 'border-amber-400/50 bg-amber-950/90 text-amber-100',
-  info: 'border-sky-400/50 bg-slate-900/95 text-slate-100',
+  success: 'border-brand/50 bg-brand-ink/90 text-brand-soft',
+  error: 'border-danger/50 bg-danger-ink/90 text-danger-soft',
+  warning: 'border-accent/50 bg-accent-ink/90 text-accent-soft',
+  info: 'border-info/50 bg-canvas/95 text-ink',
 };
 
 const TONE_ICONS: Record<ToastTone, ReactNode> = {
-  success: <CheckCircle2 aria-hidden="true" className="size-5 text-emerald-400" />,
-  error: <XCircle aria-hidden="true" className="size-5 text-rose-400" />,
-  warning: <AlertTriangle aria-hidden="true" className="size-5 text-amber-400" />,
-  info: <Info aria-hidden="true" className="size-5 text-sky-400" />,
+  success: <CheckCircle2 aria-hidden="true" className="size-5 text-success" />,
+  error: <XCircle aria-hidden="true" className="size-5 text-danger" />,
+  warning: <AlertTriangle aria-hidden="true" className="size-5 text-accent" />,
+  info: <Info aria-hidden="true" className="size-5 text-info" />,
 };
 
 const DEFAULT_DURATION_MS = 5000;
@@ -121,7 +121,7 @@ export function ToastProvider({ children }: { children: ReactNode }): React.JSX.
               data-tone={toast.tone}
               role={toast.tone === 'error' ? 'alert' : 'status'}
               className={cn(
-                'pointer-events-auto flex w-full animate-toast-in items-start gap-3 rounded-xl border px-4 py-3 shadow-xl shadow-slate-950/50 backdrop-blur',
+                'pointer-events-auto flex w-full animate-toast-in items-start gap-3 rounded-xl border px-4 py-3 shadow-xl shadow-canvas-deep/50 backdrop-blur',
                 TONE_STYLES[toast.tone]
               )}
             >

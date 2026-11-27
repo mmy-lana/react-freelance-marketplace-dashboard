@@ -148,7 +148,7 @@ export function Modal({
         aria-hidden="true"
         data-testid="modal-backdrop"
         onClick={closeOnBackdropClick ? onClose : undefined}
-        className="absolute inset-0 animate-fade-in bg-slate-950/80 backdrop-blur-sm"
+        className="absolute inset-0 animate-fade-in bg-canvas-deep/80 backdrop-blur-sm"
       />
 
       <div
@@ -161,20 +161,20 @@ export function Modal({
         data-testid={testId}
         onKeyDown={handleKeyDown}
         className={cn(
-          'relative z-10 flex max-h-[92vh] w-full flex-col overflow-hidden border border-slate-700 bg-slate-900 shadow-2xl shadow-slate-950/60',
+          'relative z-10 flex max-h-[92vh] w-full flex-col overflow-hidden border border-line bg-canvas shadow-2xl shadow-canvas-deep/60',
           'animate-sheet-enter rounded-t-2xl sm:animate-fade-in sm:rounded-2xl',
           'pb-[env(safe-area-inset-bottom)] sm:pb-0',
           SIZE_STYLES[size],
           className
         )}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-slate-800 px-5 py-4">
+        <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-4">
           <div className="min-w-0">
-            <h2 id={titleId.current} className="truncate text-base font-semibold text-white">
+            <h2 id={titleId.current} className="truncate text-base font-semibold text-ink">
               {title}
             </h2>
             {description ? (
-              <p id={descriptionId.current} className="mt-1 text-sm text-slate-400">
+              <p id={descriptionId.current} className="mt-1 text-sm text-ink-muted">
                 {description}
               </p>
             ) : null}
@@ -185,7 +185,7 @@ export function Modal({
               onClick={onClose}
               aria-label={`Close ${title}`}
               data-testid="modal-close"
-              className="-mr-1 inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-slate-800 hover:text-slate-100"
+              className="-mr-1 inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-ink-muted transition-colors hover:bg-surface hover:text-ink"
             >
               <X aria-hidden="true" className="size-5" />
             </button>
@@ -195,7 +195,7 @@ export function Modal({
         <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-4">{children}</div>
 
         {footer ? (
-          <div className="flex flex-col-reverse gap-2 border-t border-slate-800 px-5 py-4 sm:flex-row sm:justify-end">
+          <div className="flex flex-col-reverse gap-2 border-t border-line px-5 py-4 sm:flex-row sm:justify-end">
             {footer}
           </div>
         ) : null}

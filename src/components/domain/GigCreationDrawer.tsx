@@ -233,15 +233,15 @@ export function GigCreationDrawer({ isOpen, onClose, onCreated }: GigCreationDra
   return (
     <div
       data-testid="gig-creation-drawer"
-      className="flex h-full flex-col bg-slate-900"
+      className="flex h-full flex-col bg-canvas"
       role="dialog"
       aria-modal="true"
       aria-label="Create a new gig"
     >
-      <header className="flex items-start justify-between gap-4 border-b border-slate-800 px-5 py-4">
+      <header className="flex items-start justify-between gap-4 border-b border-line px-5 py-4">
         <div>
-          <h2 className="text-base font-semibold text-white">Create a gig</h2>
-          <p className="mt-0.5 text-xs text-slate-400">
+          <h2 className="text-base font-semibold text-ink">Create a gig</h2>
+          <p className="mt-0.5 text-xs text-ink-muted">
             Step {stepIndex + 1} of {STEPS.length} · {currentStep.title}
           </p>
         </div>
@@ -250,13 +250,13 @@ export function GigCreationDrawer({ isOpen, onClose, onCreated }: GigCreationDra
           onClick={onClose}
           aria-label="Close gig creation"
           data-testid="gig-creation-close"
-          className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-800 hover:text-slate-100"
+          className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-ink-muted hover:bg-surface hover:text-ink"
         >
           <ChevronRight aria-hidden="true" className="size-5 rotate-45" />
         </button>
       </header>
 
-      <ol className="flex gap-2 border-b border-slate-800 px-5 py-3" aria-label="Gig creation steps">
+      <ol className="flex gap-2 border-b border-line px-5 py-3" aria-label="Gig creation steps">
         {STEPS.map((step, index) => (
           <li key={step.id} className="flex-1">
             <button
@@ -267,14 +267,14 @@ export function GigCreationDrawer({ isOpen, onClose, onCreated }: GigCreationDra
               className={cn(
                 'flex w-full min-h-[44px] flex-col items-start justify-center rounded-lg border px-3 py-1.5 text-left transition-colors',
                 index === stepIndex
-                  ? 'border-emerald-400/60 bg-emerald-500/10'
+                  ? 'border-brand/60 bg-brand/10'
                   : index < stepIndex
-                    ? 'border-slate-700 bg-slate-800/40 hover:border-slate-600'
-                    : 'cursor-not-allowed border-slate-800 bg-slate-900/40'
+                    ? 'border-line bg-surface/40 hover:border-line-strong'
+                    : 'cursor-not-allowed border-line bg-canvas/40'
               )}
             >
-              <span className="text-[11px] uppercase tracking-wide text-slate-500">Step {index + 1}</span>
-              <span className="truncate text-xs font-medium text-slate-200">{step.title}</span>
+              <span className="text-[11px] uppercase tracking-wide text-ink-faint">Step {index + 1}</span>
+              <span className="truncate text-xs font-medium text-ink">{step.title}</span>
             </button>
           </li>
         ))}
@@ -284,7 +284,7 @@ export function GigCreationDrawer({ isOpen, onClose, onCreated }: GigCreationDra
         {stepIndex === 0 ? (
           <div className="space-y-4">
             <div>
-              <label htmlFor="gig-title" className="mb-1.5 block text-sm font-medium text-slate-300">
+              <label htmlFor="gig-title" className="mb-1.5 block text-sm font-medium text-ink">
                 Gig title *
               </label>
               <input
@@ -294,17 +294,17 @@ export function GigCreationDrawer({ isOpen, onClose, onCreated }: GigCreationDra
                 onChange={(event) => setTitle(event.target.value)}
                 placeholder="I will design a responsive landing page"
                 className={cn(
-                  'min-h-[48px] w-full rounded-xl border bg-slate-900/70 px-3.5 text-slate-100 placeholder:text-slate-500',
-                  errors.title ? 'border-rose-500/70' : 'border-slate-700'
+                  'min-h-[48px] w-full rounded-xl border bg-canvas/70 px-3.5 text-ink placeholder:text-ink-faint',
+                  errors.title ? 'border-danger/70' : 'border-line'
                 )}
               />
-              <p className={cn('mt-1.5 text-xs', errors.title ? 'text-rose-300' : 'text-slate-500')}>
+              <p className={cn('mt-1.5 text-xs', errors.title ? 'text-danger-soft' : 'text-ink-faint')}>
                 {errors.title ?? `${title.trim().length}/15 characters minimum`}
               </p>
             </div>
 
             <div>
-              <label htmlFor="gig-category" className="mb-1.5 block text-sm font-medium text-slate-300">
+              <label htmlFor="gig-category" className="mb-1.5 block text-sm font-medium text-ink">
                 Category *
               </label>
               <select
@@ -312,10 +312,10 @@ export function GigCreationDrawer({ isOpen, onClose, onCreated }: GigCreationDra
                 data-testid="gig-category-input"
                 value={category}
                 onChange={(event) => setCategory(event.target.value as GigCategory)}
-                className="min-h-[48px] w-full rounded-xl border border-slate-700 bg-slate-900/70 px-3.5 text-slate-100"
+                className="min-h-[48px] w-full rounded-xl border border-line bg-canvas/70 px-3.5 text-ink"
               >
                 {GIG_CATEGORIES.map((entry) => (
-                  <option key={entry} value={entry} className="bg-slate-900">
+                  <option key={entry} value={entry} className="bg-canvas">
                     {entry}
                   </option>
                 ))}
@@ -323,7 +323,7 @@ export function GigCreationDrawer({ isOpen, onClose, onCreated }: GigCreationDra
             </div>
 
             <div>
-              <label htmlFor="gig-subcategory" className="mb-1.5 block text-sm font-medium text-slate-300">
+              <label htmlFor="gig-subcategory" className="mb-1.5 block text-sm font-medium text-ink">
                 Subcategory *
               </label>
               <input
@@ -333,15 +333,15 @@ export function GigCreationDrawer({ isOpen, onClose, onCreated }: GigCreationDra
                 onChange={(event) => setSubcategory(event.target.value)}
                 placeholder="Landing Pages"
                 className={cn(
-                  'min-h-[48px] w-full rounded-xl border bg-slate-900/70 px-3.5 text-slate-100 placeholder:text-slate-500',
-                  errors.subcategory ? 'border-rose-500/70' : 'border-slate-700'
+                  'min-h-[48px] w-full rounded-xl border bg-canvas/70 px-3.5 text-ink placeholder:text-ink-faint',
+                  errors.subcategory ? 'border-danger/70' : 'border-line'
                 )}
               />
-              {errors.subcategory ? <p className="mt-1.5 text-xs text-rose-300">{errors.subcategory}</p> : null}
+              {errors.subcategory ? <p className="mt-1.5 text-xs text-danger-soft">{errors.subcategory}</p> : null}
             </div>
 
             <div>
-              <label htmlFor="gig-summary" className="mb-1.5 block text-sm font-medium text-slate-300">
+              <label htmlFor="gig-summary" className="mb-1.5 block text-sm font-medium text-ink">
                 What will the buyer receive? *
               </label>
               <textarea
@@ -352,11 +352,11 @@ export function GigCreationDrawer({ isOpen, onClose, onCreated }: GigCreationDra
                 rows={4}
                 placeholder="Describe the deliverable, the process and what makes your work different."
                 className={cn(
-                  'w-full rounded-xl border bg-slate-900/70 px-3.5 py-3 text-slate-100 placeholder:text-slate-500',
-                  errors.summary ? 'border-rose-500/70' : 'border-slate-700'
+                  'w-full rounded-xl border bg-canvas/70 px-3.5 py-3 text-ink placeholder:text-ink-faint',
+                  errors.summary ? 'border-danger/70' : 'border-line'
                 )}
               />
-              {errors.summary ? <p className="mt-1.5 text-xs text-rose-300">{errors.summary}</p> : null}
+              {errors.summary ? <p className="mt-1.5 text-xs text-danger-soft">{errors.summary}</p> : null}
             </div>
           </div>
         ) : null}
@@ -364,12 +364,12 @@ export function GigCreationDrawer({ isOpen, onClose, onCreated }: GigCreationDra
         {stepIndex === 1 ? (
           <div className="space-y-5">
             {PACKAGE_TIERS.map((tier) => (
-              <fieldset key={tier} className="rounded-2xl border border-slate-700/70 bg-slate-800/40 p-4">
-                <legend className="px-1 text-sm font-semibold text-white">{PACKAGE_TIER_LABELS[tier]}</legend>
+              <fieldset key={tier} className="rounded-2xl border border-line/70 bg-surface/40 p-4">
+                <legend className="px-1 text-sm font-semibold text-ink">{PACKAGE_TIER_LABELS[tier]}</legend>
 
                 <div className="space-y-3">
                   <div>
-                    <label htmlFor={`pkg-${tier}-title`} className="mb-1.5 block text-xs font-medium text-slate-300">
+                    <label htmlFor={`pkg-${tier}-title`} className="mb-1.5 block text-xs font-medium text-ink">
                       Package name *
                     </label>
                     <input
@@ -378,18 +378,18 @@ export function GigCreationDrawer({ isOpen, onClose, onCreated }: GigCreationDra
                       value={drafts[tier].title}
                       onChange={(event) => updateDraft(tier, { title: event.target.value })}
                       className={cn(
-                        'min-h-[44px] w-full rounded-lg border bg-slate-900/70 px-3 text-sm text-slate-100',
-                        errors[`${tier}.title`] ? 'border-rose-500/70' : 'border-slate-700'
+                        'min-h-[44px] w-full rounded-lg border bg-canvas/70 px-3 text-sm text-ink',
+                        errors[`${tier}.title`] ? 'border-danger/70' : 'border-line'
                       )}
                     />
                     {errors[`${tier}.title`] ? (
-                      <p className="mt-1 text-xs text-rose-300">{errors[`${tier}.title`]}</p>
+                      <p className="mt-1 text-xs text-danger-soft">{errors[`${tier}.title`]}</p>
                     ) : null}
                   </div>
 
                   <div className="grid grid-cols-3 gap-2">
                     <div>
-                      <label htmlFor={`pkg-${tier}-price`} className="mb-1.5 block text-xs font-medium text-slate-300">
+                      <label htmlFor={`pkg-${tier}-price`} className="mb-1.5 block text-xs font-medium text-ink">
                         Price (USD) *
                       </label>
                       <input
@@ -400,13 +400,13 @@ export function GigCreationDrawer({ isOpen, onClose, onCreated }: GigCreationDra
                         onChange={(event) => updateDraft(tier, { price: event.target.value })}
                         placeholder="50"
                         className={cn(
-                          'min-h-[44px] w-full rounded-lg border bg-slate-900/70 px-3 text-sm text-slate-100',
-                          errors[`${tier}.price`] ? 'border-rose-500/70' : 'border-slate-700'
+                          'min-h-[44px] w-full rounded-lg border bg-canvas/70 px-3 text-sm text-ink',
+                          errors[`${tier}.price`] ? 'border-danger/70' : 'border-line'
                         )}
                       />
                     </div>
                     <div>
-                      <label htmlFor={`pkg-${tier}-days`} className="mb-1.5 block text-xs font-medium text-slate-300">
+                      <label htmlFor={`pkg-${tier}-days`} className="mb-1.5 block text-xs font-medium text-ink">
                         Days *
                       </label>
                       <input
@@ -416,13 +416,13 @@ export function GigCreationDrawer({ isOpen, onClose, onCreated }: GigCreationDra
                         value={drafts[tier].deliveryDays}
                         onChange={(event) => updateDraft(tier, { deliveryDays: event.target.value })}
                         className={cn(
-                          'min-h-[44px] w-full rounded-lg border bg-slate-900/70 px-3 text-sm text-slate-100',
-                          errors[`${tier}.deliveryDays`] ? 'border-rose-500/70' : 'border-slate-700'
+                          'min-h-[44px] w-full rounded-lg border bg-canvas/70 px-3 text-sm text-ink',
+                          errors[`${tier}.deliveryDays`] ? 'border-danger/70' : 'border-line'
                         )}
                       />
                     </div>
                     <div>
-                      <label htmlFor={`pkg-${tier}-revisions`} className="mb-1.5 block text-xs font-medium text-slate-300">
+                      <label htmlFor={`pkg-${tier}-revisions`} className="mb-1.5 block text-xs font-medium text-ink">
                         Revisions *
                       </label>
                       <input
@@ -432,15 +432,15 @@ export function GigCreationDrawer({ isOpen, onClose, onCreated }: GigCreationDra
                         value={drafts[tier].revisions}
                         onChange={(event) => updateDraft(tier, { revisions: event.target.value })}
                         className={cn(
-                          'min-h-[44px] w-full rounded-lg border bg-slate-900/70 px-3 text-sm text-slate-100',
-                          errors[`${tier}.revisions`] ? 'border-rose-500/70' : 'border-slate-700'
+                          'min-h-[44px] w-full rounded-lg border bg-canvas/70 px-3 text-sm text-ink',
+                          errors[`${tier}.revisions`] ? 'border-danger/70' : 'border-line'
                         )}
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label htmlFor={`pkg-${tier}-description`} className="mb-1.5 block text-xs font-medium text-slate-300">
+                    <label htmlFor={`pkg-${tier}-description`} className="mb-1.5 block text-xs font-medium text-ink">
                       Description
                     </label>
                     <input
@@ -448,12 +448,12 @@ export function GigCreationDrawer({ isOpen, onClose, onCreated }: GigCreationDra
                       value={drafts[tier].description}
                       onChange={(event) => updateDraft(tier, { description: event.target.value })}
                       placeholder="One line describing this tier."
-                      className="min-h-[44px] w-full rounded-lg border border-slate-700 bg-slate-900/70 px-3 text-sm text-slate-100"
+                      className="min-h-[44px] w-full rounded-lg border border-line bg-canvas/70 px-3 text-sm text-ink"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor={`pkg-${tier}-features`} className="mb-1.5 block text-xs font-medium text-slate-300">
+                    <label htmlFor={`pkg-${tier}-features`} className="mb-1.5 block text-xs font-medium text-ink">
                       Features (one per line) *
                     </label>
                     <textarea
@@ -464,12 +464,12 @@ export function GigCreationDrawer({ isOpen, onClose, onCreated }: GigCreationDra
                       rows={4}
                       placeholder={'Source files\n2 revision rounds\n24h response'}
                       className={cn(
-                        'w-full rounded-lg border bg-slate-900/70 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500',
-                        errors[`${tier}.features`] ? 'border-rose-500/70' : 'border-slate-700'
+                        'w-full rounded-lg border bg-canvas/70 px-3 py-2 text-sm text-ink placeholder:text-ink-faint',
+                        errors[`${tier}.features`] ? 'border-danger/70' : 'border-line'
                       )}
                     />
                     {errors[`${tier}.features`] ? (
-                      <p className="mt-1 text-xs text-rose-300">{errors[`${tier}.features`]}</p>
+                      <p className="mt-1 text-xs text-danger-soft">{errors[`${tier}.features`]}</p>
                     ) : null}
                   </div>
                 </div>
@@ -477,7 +477,7 @@ export function GigCreationDrawer({ isOpen, onClose, onCreated }: GigCreationDra
             ))}
 
             {errors.standardPrice || errors.premiumPrice ? (
-              <p role="alert" className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs text-rose-200">
+              <p role="alert" className="rounded-xl border border-danger/40 bg-danger/10 px-3 py-2 text-xs text-danger-soft">
                 {errors.standardPrice ?? errors.premiumPrice}
               </p>
             ) : null}
@@ -486,41 +486,41 @@ export function GigCreationDrawer({ isOpen, onClose, onCreated }: GigCreationDra
 
         {stepIndex === 2 ? (
           <div className="space-y-4">
-            <div className="rounded-2xl border border-slate-700/70 bg-slate-800/40 p-4">
-              <p className="text-xs uppercase tracking-wide text-slate-500">Listing</p>
-              <p className="mt-1 text-sm font-semibold text-white">{title.trim() || 'Untitled gig'}</p>
-              <p className="mt-1 text-xs text-slate-400">
+            <div className="rounded-2xl border border-line/70 bg-surface/40 p-4">
+              <p className="text-xs uppercase tracking-wide text-ink-faint">Listing</p>
+              <p className="mt-1 text-sm font-semibold text-ink">{title.trim() || 'Untitled gig'}</p>
+              <p className="mt-1 text-xs text-ink-muted">
                 {category} · {subcategory.trim() || 'No subcategory'}
               </p>
-              <p className="mt-3 text-sm text-slate-300">{summary.trim() || 'No description provided.'}</p>
+              <p className="mt-3 text-sm text-ink">{summary.trim() || 'No description provided.'}</p>
             </div>
 
             <ul className="space-y-2">
               {PACKAGE_TIERS.map((tier) => (
                 <li
                   key={tier}
-                  className="flex items-center justify-between gap-3 rounded-xl border border-slate-700/70 bg-slate-800/40 px-4 py-3"
+                  className="flex items-center justify-between gap-3 rounded-xl border border-line/70 bg-surface/40 px-4 py-3"
                 >
                   <span className="flex min-w-0 items-center gap-2">
-                    <Check aria-hidden="true" className="size-4 shrink-0 text-emerald-400" />
+                    <Check aria-hidden="true" className="size-4 shrink-0 text-success" />
                     <span className="min-w-0">
-                      <span className="block truncate text-sm font-medium text-slate-200">
+                      <span className="block truncate text-sm font-medium text-ink">
                         {PACKAGE_TIER_LABELS[tier]} · {drafts[tier].title.trim() || 'Untitled tier'}
                       </span>
-                      <span className="tabular block text-xs text-slate-500">
+                      <span className="tabular block text-xs text-ink-faint">
                         {drafts[tier].deliveryDays || '0'} days · {drafts[tier].revisions || '0'} revisions ·{' '}
                         {parseFeatures(drafts[tier].features).length} features
                       </span>
                     </span>
                   </span>
-                  <span className="tabular shrink-0 text-sm font-semibold text-white">
+                  <span className="tabular shrink-0 text-sm font-semibold text-ink">
                     {formatCentsToUsd(packagePriceCents[tier] ?? 0)}
                   </span>
                 </li>
               ))}
             </ul>
 
-            <p className="flex items-start gap-2 rounded-xl border border-sky-400/30 bg-sky-400/10 px-3 py-2 text-xs text-sky-100">
+            <p className="flex items-start gap-2 rounded-xl border border-info/30 bg-info/10 px-3 py-2 text-xs text-info-soft">
               <Sparkles aria-hidden="true" className="mt-0.5 size-3.5 shrink-0" />
               The gig is inserted optimistically and rolled back automatically if local persistence fails.
             </p>
@@ -528,12 +528,12 @@ export function GigCreationDrawer({ isOpen, onClose, onCreated }: GigCreationDra
         ) : null}
       </div>
 
-      <footer className="flex items-center justify-between gap-2 border-t border-slate-800 px-5 py-4">
+      <footer className="flex items-center justify-between gap-2 border-t border-line px-5 py-4">
         <button
           type="button"
           onClick={() => setStepIndex((previous) => Math.max(0, previous - 1))}
           disabled={stepIndex === 0}
-          className="inline-flex min-h-[48px] items-center gap-1 rounded-xl border border-slate-600 px-4 text-sm font-medium text-slate-200 transition-colors hover:border-slate-500 disabled:opacity-40"
+          className="inline-flex min-h-[48px] items-center gap-1 rounded-xl border border-line-strong px-4 text-sm font-medium text-ink transition-colors hover:border-line-strong disabled:opacity-40"
         >
           <ChevronLeft aria-hidden="true" className="size-4" />
           Back
@@ -552,7 +552,7 @@ export function GigCreationDrawer({ isOpen, onClose, onCreated }: GigCreationDra
               }
               setStepIndex((previous) => Math.min(STEPS.length - 1, previous + 1));
             }}
-            className="inline-flex min-h-[48px] items-center gap-1 rounded-xl bg-emerald-500 px-5 text-sm font-semibold text-slate-950 transition-colors hover:bg-emerald-400"
+            className="inline-flex min-h-[48px] items-center gap-1 rounded-xl bg-brand px-5 text-sm font-semibold text-brand-ink transition-colors hover:bg-brand"
           >
             Continue
             <ChevronRight aria-hidden="true" className="size-4" />
@@ -563,7 +563,7 @@ export function GigCreationDrawer({ isOpen, onClose, onCreated }: GigCreationDra
             data-testid="gig-creation-submit"
             onClick={() => void handleSubmit()}
             disabled={isSubmitting}
-            className="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-emerald-500 px-5 text-sm font-semibold text-slate-950 transition-colors hover:bg-emerald-400 disabled:opacity-60"
+            className="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-brand px-5 text-sm font-semibold text-brand-ink transition-colors hover:bg-brand disabled:opacity-60"
           >
             {isSubmitting ? <Loader2 aria-hidden="true" className="size-4 animate-spin" /> : null}
             {isSubmitting ? 'Publishing…' : 'Publish gig'}

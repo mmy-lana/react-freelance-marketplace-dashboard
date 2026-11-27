@@ -9,3 +9,4 @@ repomix-output.xml
 .verify
 .pnpm-store
 *.tsbuildinfo
+.logic-build

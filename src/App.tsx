@@ -6,6 +6,7 @@ import { SellerDashboardView } from './components/domain/SellerDashboardView';
 import { SellerProfileView } from './components/domain/SellerProfileView';
 import { AppHeader } from './components/shell/AppHeader';
 import { MobileNav } from './components/shell/MobileNav';
+import { SampleDataBanner } from './components/shell/SampleDataBanner';
 import { MarketplaceProvider, useMarketplace } from './context/MarketplaceContext';
 import { ToastProvider } from './context/ToastContext';
 import {
@@ -88,8 +89,9 @@ function Workspace(): React.JSX.Element {
   const heading = VIEW_TITLES[sellerMode][activeView];
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-900 text-slate-100" data-testid="app-shell">
+    <div className="flex min-h-screen flex-col bg-canvas text-ink" data-testid="app-shell">
       <AppHeader activeView={activeView} onNavigate={navigate} />
+      <SampleDataBanner />
 
       <main
         data-testid="main-content"
@@ -102,8 +104,8 @@ function Workspace(): React.JSX.Element {
         )}
       >
         <div className="mb-5">
-          <h1 className="text-xl font-bold text-white sm:text-2xl">{heading.title}</h1>
-          <p className="mt-1 text-sm text-slate-400">{heading.subtitle}</p>
+          <h1 className="text-xl font-bold text-ink sm:text-2xl">{heading.title}</h1>
+          <p className="mt-1 text-sm text-ink-muted">{heading.subtitle}</p>
         </div>
 
         {activeView === 'explorer' ? (

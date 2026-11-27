@@ -66,14 +66,14 @@ export function CountdownClock({
 
   const tone =
     isTerminal || status === 'completed'
-      ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
+      ? 'border-brand/40 bg-brand/10 text-brand-soft'
       : remaining.isOverdue
-        ? 'border-rose-500/50 bg-rose-500/10 text-rose-300'
+        ? 'border-danger/50 bg-danger/10 text-danger-soft'
         : urgency === 'critical'
-          ? 'border-rose-400/40 bg-rose-400/10 text-rose-300'
+          ? 'border-danger/40 bg-danger/10 text-danger-soft'
           : urgency === 'warning'
-            ? 'border-amber-400/50 bg-amber-400/10 text-amber-300'
-            : 'border-slate-600/70 bg-slate-800/60 text-slate-200';
+            ? 'border-accent/50 bg-accent/10 text-accent-soft'
+            : 'border-line-strong/70 bg-surface/60 text-ink';
 
   const label = isTerminal
     ? status === 'completed'
@@ -98,7 +98,7 @@ export function CountdownClock({
       )}
     >
       <Timer aria-hidden="true" className="size-3.5 shrink-0" />
-      {hideLabel ? null : <span className={cn('uppercase tracking-wide opacity-70', styles.label)}>{label}</span>}
+      {hideLabel ? null : <span className={cn('uppercase tracking-wide', styles.label)}>{label}</span>}
       <span
         className="flex items-center gap-1"
         role="timer"

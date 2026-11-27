@@ -51,13 +51,13 @@ export function OrderTimelineTracker({
       <div
         data-testid={testId}
         data-order-status={status}
-        className={cn('rounded-xl border border-slate-700/70 bg-slate-900/60 p-4', className)}
+        className={cn('rounded-xl border border-line/70 bg-canvas/60 p-4', className)}
       >
-        <p className="flex items-center gap-2 text-sm font-medium text-slate-300">
-          <CircleSlash aria-hidden="true" className="size-4 text-slate-400" />
+        <p className="flex items-center gap-2 text-sm font-medium text-ink">
+          <CircleSlash aria-hidden="true" className="size-4 text-ink-muted" />
           Order cancelled
         </p>
-        <p className="mt-1 text-xs text-slate-500">
+        <p className="mt-1 text-xs text-ink-faint">
           {ORDER_STATUS_LABELS.cancelled} orders leave the active queue and keep their history for reporting.
         </p>
       </div>
@@ -88,10 +88,10 @@ export function OrderTimelineTracker({
                   className={cn(
                     'flex size-8 items-center justify-center rounded-full border-2 transition-colors',
                     isComplete
-                      ? 'border-emerald-400 bg-emerald-400 text-slate-950'
+                      ? 'border-success bg-success text-success-ink'
                       : isCurrent
-                        ? 'border-emerald-400 bg-slate-900 text-emerald-400'
-                        : 'border-slate-600 bg-slate-900 text-slate-500'
+                        ? 'border-brand bg-canvas text-brand'
+                        : 'border-line-strong bg-canvas text-ink-faint'
                   )}
                 >
                   {isComplete ? (
@@ -107,7 +107,7 @@ export function OrderTimelineTracker({
                     aria-hidden="true"
                     className={cn(
                       orientation === 'vertical' ? 'absolute left-1/2 top-8 h-4 w-0.5 -translate-x-1/2' : 'hidden',
-                      isComplete ? 'bg-emerald-400' : 'bg-slate-700'
+                      isComplete ? 'bg-success' : 'bg-surface-raised'
                     )}
                   />
                 ) : null}
@@ -117,13 +117,13 @@ export function OrderTimelineTracker({
                 <p
                   className={cn(
                     'truncate text-xs font-medium',
-                    isCurrent ? 'text-emerald-300' : isComplete ? 'text-slate-300' : 'text-slate-500'
+                    isCurrent ? 'text-brand-soft' : isComplete ? 'text-ink' : 'text-ink-faint'
                   )}
                 >
                   {ORDER_STATUS_LABELS[stage]}
                 </p>
                 {isCurrent ? (
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-[11px] text-ink-faint">
                     {isRevision && stage === 'delivered' ? 'Revision in progress' : 'Current stage'}
                   </p>
                 ) : null}
@@ -134,14 +134,14 @@ export function OrderTimelineTracker({
       </ol>
 
       {isRevision ? (
-        <p className="mt-3 flex items-center gap-2 rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs text-rose-200">
+        <p className="mt-3 flex items-center gap-2 rounded-lg border border-danger/30 bg-danger/10 px-3 py-2 text-xs text-danger-soft">
           <RotateCcw aria-hidden="true" className="size-3.5" />
           Buyer requested changes — redeliver to resume the lifecycle.
         </p>
       ) : null}
 
       {milestones.length > 0 ? (
-        <ul className="mt-4 space-y-2 border-t border-slate-800 pt-3">
+        <ul className="mt-4 space-y-2 border-t border-line pt-3">
           {milestones.map((milestone) => (
             <li key={milestone.id} className="flex items-center justify-between gap-3 text-xs">
               <span className="flex min-w-0 items-center gap-2">
@@ -149,14 +149,14 @@ export function OrderTimelineTracker({
                   aria-hidden="true"
                   className={cn(
                     'inline-block size-2 shrink-0 rounded-full',
-                    milestone.isCompleted ? 'bg-emerald-400' : 'bg-slate-600'
+                    milestone.isCompleted ? 'bg-success' : 'bg-line'
                   )}
                 />
-                <span className={cn('truncate', milestone.isCompleted ? 'text-slate-300' : 'text-slate-400')}>
+                <span className={cn('truncate', milestone.isCompleted ? 'text-ink' : 'text-ink-muted')}>
                   {milestone.title}
                 </span>
               </span>
-              <span className="tabular shrink-0 text-slate-500">{formatShortDate(milestone.dueDate)}</span>
+              <span className="tabular shrink-0 text-ink-faint">{formatShortDate(milestone.dueDate)}</span>
             </li>
           ))}
         </ul>

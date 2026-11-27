@@ -140,7 +140,7 @@ function FilterBody({
       />
 
       <fieldset>
-        <legend className="mb-2 text-sm font-medium text-slate-300">Seller tier</legend>
+        <legend className="mb-2 text-sm font-medium text-ink">Seller tier</legend>
         <div className="flex flex-wrap gap-2">
           {SELLER_LEVELS.map((level) => {
             const isActive = filters.sellerLevels.includes(level);
@@ -154,8 +154,8 @@ function FilterBody({
                 className={cn(
                   'inline-flex min-h-[44px] items-center rounded-full border px-3.5 text-sm font-medium transition-colors',
                   isActive
-                    ? 'border-emerald-400/70 bg-emerald-500/15 text-emerald-300'
-                    : 'border-slate-600 text-slate-300 hover:border-slate-500'
+                    ? 'border-brand/70 bg-brand/15 text-brand-soft'
+                    : 'border-line-strong text-ink hover:border-line-strong'
                 )}
               >
                 {SELLER_LEVEL_LABELS[level]}
@@ -173,9 +173,9 @@ function FilterBody({
         options={SORT_OPTIONS}
       />
 
-      <div className="flex items-center justify-between gap-3 rounded-xl border border-slate-700/70 bg-slate-900/60 px-3 py-2.5">
-        <p className="text-xs text-slate-400">
-          <span className="tabular font-semibold text-white">{resultCount}</span> of{' '}
+      <div className="flex items-center justify-between gap-3 rounded-xl border border-line/70 bg-canvas/60 px-3 py-2.5">
+        <p className="text-xs text-ink-muted">
+          <span className="tabular font-semibold text-ink">{resultCount}</span> of{' '}
           <span className="tabular">{totalCount}</span> gigs match
         </p>
         <Button variant="ghost" size="sm" testId="filter-reset" iconLeft={<RotateCcw aria-hidden="true" className="size-4" />} onClick={onReset}>
@@ -240,9 +240,9 @@ export function FilterSlideOver({
       <aside
         data-testid={testId ?? 'filter-inline'}
         aria-label="Gig filters"
-        className={cn('w-full shrink-0 rounded-2xl border border-slate-700/70 bg-slate-800/40 p-4', className)}
+        className={cn('w-full shrink-0 rounded-2xl border border-line/70 bg-surface/40 p-4', className)}
       >
-        <h2 className="mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-slate-400">
+        <h2 className="mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-ink-muted">
           <Filter aria-hidden="true" className="size-4" />
           Filters
         </h2>
@@ -267,19 +267,19 @@ export function FilterSlideOver({
         aria-hidden="true"
         data-testid="filter-drawer-backdrop"
         onClick={onClose}
-        className="absolute inset-0 animate-fade-in bg-slate-950/80 backdrop-blur-sm"
+        className="absolute inset-0 animate-fade-in bg-canvas-deep/80 backdrop-blur-sm"
       />
       <section
         role="dialog"
         aria-modal="true"
         aria-label="Gig filters"
         data-testid="filter-drawer-panel"
-        className="absolute inset-x-0 bottom-0 max-h-[85vh] animate-sheet-enter overflow-y-auto overscroll-contain rounded-t-2xl border-t border-slate-700 bg-slate-900 px-4 pb-[calc(var(--nav-bottom-height)+16px)] pt-4"
+        className="absolute inset-x-0 bottom-0 max-h-[85vh] animate-sheet-enter overflow-y-auto overscroll-contain rounded-t-2xl border-t border-line bg-canvas px-4 pb-[calc(var(--nav-bottom-height)+16px)] pt-4"
       >
-        <div className="mx-auto mb-4 h-1 w-12 rounded-full bg-slate-700" aria-hidden="true" />
+        <div className="mx-auto mb-4 h-1 w-12 rounded-full bg-surface-raised" aria-hidden="true" />
         <div className="mb-4 flex items-center justify-between gap-3">
-          <h2 className="flex items-center gap-2 text-base font-semibold text-white">
-            <Filter aria-hidden="true" className="size-4 text-emerald-400" />
+          <h2 className="flex items-center gap-2 text-base font-semibold text-ink">
+            <Filter aria-hidden="true" className="size-4 text-brand" />
             Filters
           </h2>
           <button
@@ -287,7 +287,7 @@ export function FilterSlideOver({
             onClick={onClose}
             aria-label="Close filters"
             data-testid="filter-drawer-close"
-            className="inline-flex size-11 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-800 hover:text-slate-100"
+            className="inline-flex size-11 items-center justify-center rounded-lg text-ink-muted hover:bg-surface hover:text-ink"
           >
             <X aria-hidden="true" className="size-5" />
           </button>

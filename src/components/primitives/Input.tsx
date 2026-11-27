@@ -73,13 +73,13 @@ export function Input({
         htmlFor={inputId}
         className={cn(
           'mb-1.5 block text-sm font-medium',
-          error ? 'text-rose-300' : 'text-slate-300',
+          error ? 'text-danger-soft' : 'text-ink',
           hideLabel && 'sr-only'
         )}
       >
         {label}
         {required ? (
-          <span aria-hidden="true" className="ml-0.5 text-rose-400">
+          <span aria-hidden="true" className="ml-0.5 text-danger">
             *
           </span>
         ) : null}
@@ -89,7 +89,7 @@ export function Input({
         {leadingIcon ? (
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-500"
+            className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink-faint"
           >
             {leadingIcon}
           </span>
@@ -106,29 +106,29 @@ export function Input({
           aria-describedby={describedBy.length > 0 ? describedBy : undefined}
           data-testid={testId}
           className={cn(
-            'w-full rounded-xl border bg-slate-900/70 px-3.5 text-slate-100 transition-colors placeholder:text-slate-500',
-            'focus:border-emerald-400 focus:bg-slate-900 disabled:cursor-not-allowed disabled:opacity-60',
+            'w-full rounded-xl border bg-canvas/70 px-3.5 text-ink transition-colors placeholder:text-ink-faint',
+            'focus:border-brand focus:bg-canvas disabled:cursor-not-allowed disabled:opacity-60',
             FIELD_HEIGHTS[size],
             leadingIcon && 'pl-10',
             trailingSlot && 'pr-11',
-            error ? 'border-rose-500/70' : 'border-slate-700 hover:border-slate-600',
+            error ? 'border-danger/70' : 'border-line hover:border-line-strong',
             inputClassName
           )}
         />
 
         {trailingSlot ? (
-          <span className="absolute right-1 top-1/2 flex min-h-[44px] min-w-[44px] -translate-y-1/2 items-center justify-center text-slate-400">
+          <span className="absolute right-1 top-1/2 flex min-h-[44px] min-w-[44px] -translate-y-1/2 items-center justify-center text-ink-muted">
             {trailingSlot}
           </span>
         ) : null}
       </div>
 
       {error ? (
-        <p id={errorId} role="alert" className="mt-1.5 text-xs font-medium text-rose-300">
+        <p id={errorId} role="alert" className="mt-1.5 text-xs font-medium text-danger-soft">
           {error}
         </p>
       ) : helperText ? (
-        <p id={helperId} className="mt-1.5 text-xs text-slate-500">
+        <p id={helperId} className="mt-1.5 text-xs text-ink-faint">
           {helperText}
         </p>
       ) : null}

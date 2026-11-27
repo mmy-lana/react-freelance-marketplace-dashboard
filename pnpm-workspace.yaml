@@ -1,0 +1,8 @@
+packages: []
+
+# pnpm 11 ignores `pnpm.overrides` in package.json, so the pins live here.
+# Both entries close advisories reachable from this project's dev toolchain:
+#   zod  <- puppeteer-core > chromium-bidi  (GHSA-mrhx-c7xc-m3w5, memory exhaustion)
+#   vite <- direct                          (GHSA-587h-7wmj-h5pm and siblings, 8.3.x range)
+overrides:
+  zod: ^4.6.6

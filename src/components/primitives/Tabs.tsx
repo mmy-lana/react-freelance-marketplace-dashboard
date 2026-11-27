@@ -19,6 +19,12 @@ export interface TabsProps<TId extends string> {
   size?: 'sm' | 'md';
   /** Stretches tabs evenly across the container. */
   stretch?: boolean;
+  /**
+   * Id of the element these tabs control. Omit it when the tabs filter content
+   * in place and no `tabpanel` element exists — an `aria-controls` pointing at
+   * a missing id is an accessibility error, not a hint.
+   */
+  panelId?: string;
   className?: string;
   testId?: string;
 }
@@ -42,6 +48,7 @@ export function Tabs<TId extends string>({
   ariaLabel,
   size = 'md',
   stretch = false,
+  panelId,
   className,
   testId,
 }: TabsProps<TId>): React.JSX.Element {
@@ -125,14 +132,14 @@ export function Tabs<TId extends string>({
       data-testid={testId}
       onKeyDown={handleKeyDown}
       className={cn(
-        'no-scrollbar relative flex overflow-x-auto gap-1 rounded-xl border border-slate-700/70 bg-slate-900/60 p-1',
+        'no-scrollbar relative flex overflow-x-auto gap-1 rounded-xl border border-line/70 bg-canvas/60 p-1',
         stretch && 'w-full',
         className
       )}
     >
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-1 top-1 rounded-lg bg-slate-800 transition-all duration-200 ease-out"
+        className="pointer-events-none absolute bottom-1 top-1 rounded-lg bg-surface transition-all duration-200 ease-out"
         style={{
           left: `${indicator.left}px`,
           width: `${indicator.width}px`,
@@ -150,7 +157,7 @@ export function Tabs<TId extends string>({
             role="tab"
             id={`tab-${item.id}`}
             aria-selected={isActive}
-            aria-controls={`tabpanel-${item.id}`}
+            aria-controls={panelId}
             tabIndex={isActive ? 0 : -1}
             disabled={item.disabled}
             onClick={() => onChange(item.id)}
@@ -159,7 +166,7 @@ export function Tabs<TId extends string>({
               'disabled:cursor-not-allowed disabled:opacity-50',
               size === 'sm' ? 'text-sm' : 'text-sm md:text-base',
               stretch && 'flex-1',
-              isActive ? 'text-emerald-300' : 'text-slate-400 hover:text-slate-200'
+              isActive ? 'text-brand-soft' : 'text-ink-muted hover:text-ink'
             )}
           >
             {item.icon ? (
@@ -172,7 +179,7 @@ export function Tabs<TId extends string>({
               <span
                 className={cn(
                   'inline-flex min-w-[20px] items-center justify-center rounded-full px-1.5 text-[11px] font-semibold',
-                  isActive ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-700/70 text-slate-300'
+                  isActive ? 'bg-brand/20 text-brand-soft' : 'bg-surface-raised/70 text-ink'
                 )}
               >
                 {item.badgeCount}

@@ -1,27 +1,152 @@
 @import "tailwindcss";
 
 /* -------------------------------------------------------------------------- */
-/* Phase 2 — CSS-first design foundation (Tailwind v4 `@theme`)                 */
+/* Self-hosted type                                                           */
 /* -------------------------------------------------------------------------- */
+/* Both faces are served from /fonts (latin subsets, woff2, swap) so the shell  */
+/* never depends on a third-party CDN. Inter carries the interface text and all */
+/* numerals; Space Grotesk carries page titles, section headings and the         */
+/* numeric spotlights that need to read as "stamped" rather than "prose".       */
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/inter-latin-400.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/inter-latin-500.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/inter-latin-600.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/inter-latin-700.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/space-grotesk-latin-500.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/space-grotesk-latin-600.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/space-grotesk-latin-700.woff2') format('woff2');
+}
+
+/* -------------------------------------------------------------------------- */
+/* Design tokens — "night desk": warm graphite paper under one cool signal.   */
+/* -------------------------------------------------------------------------- */
+/* Every colour below is intentional and measured; the cargo-cult slate/        */
+/* emerald/amber/rose/sky defaults are gone. Contrast figures that are quoted   */
+/* in README.md and reports/latest.md are asserted by `pnpm run verify:a11y`.    */
+/*                                                                             */
+/*   surfaces (warm graphite, hue ≈ 35°)   ink (paper)                          */
+/*     canvas-deep  #0C0B0A                  ink        #F7F2E8  15.71:1        */
+/*     canvas       #131110                  ink-muted  #CFC6B3  10.34:1        */
+/*     surface      #1B1917                  ink-faint  #AB9F88   6.72:1        */
+/*     surface-sunken #161412                                                  */
+/*     surface-raised #26231F           lines                                   */
+/*     line         #3A342C (hairline)       line-strong #7A6C58  3.43:1        */
+/*                                                                             */
+/*   signal hues: brand periwinkle #9DAAFF · accent/warning marigold #E9B45C     */
+/*               success jade #59C79A · danger coral #F0737A · info sky #79BBEF  */
 
 @theme {
-  /* Surface + brand tokens mandated by the specification */
-  --color-surface-bg: var(--color-slate-900);
-  --color-surface-card: var(--color-slate-800);
-  --color-surface-border: var(--color-slate-700);
-  --color-brand-primary: var(--color-emerald-500);
-  --color-brand-hover: var(--color-emerald-400);
-  --color-brand-accent: var(--color-amber-400);
+  /* Surfaces */
+  --color-canvas-deep: #0c0b0a;
+  --color-canvas: #131110;
+  --color-surface: #1b1917;
+  --color-surface-sunken: #161412;
+  --color-surface-raised: #26231f;
+  --color-line: #3a342c;
+  --color-line-strong: #7a6c58;
 
-  /* Supporting semantic palette */
-  --color-brand-ink: #0f172a;
-  --color-surface-muted: var(--color-slate-800);
-  --color-surface-raised: var(--color-slate-700);
-  --color-status-success: var(--color-emerald-400);
-  --color-status-warning: var(--color-amber-400);
-  --color-status-danger: var(--color-rose-500);
-  --color-status-info: var(--color-sky-400);
-  --color-status-neutral: var(--color-slate-400);
+  /* Ink */
+  --color-ink: #f7f2e8;
+  --color-ink-muted: #cfc6b3;
+  --color-ink-faint: #ab9f88;
+
+  /* Brand — the single interactive signal */
+  --color-brand: #9daaff;
+  --color-brand-fill: #7e8df6;
+  --color-brand-soft: #c6ccff;
+  --color-brand-ink: #0e1230;
+
+  /* Accent — money, tiers and caution share marigold on purpose */
+  --color-accent: #e9b45c;
+  --color-accent-fill: #d9a24a;
+  --color-accent-soft: #f6d6a1;
+  --color-accent-ink: #231705;
+
+  /* State hues */
+  --color-success: #59c79a;
+  --color-success-fill: #2fa97b;
+  --color-success-soft: #a9e6cc;
+  --color-success-ink: #04231a;
+
+  --color-danger: #f0737a;
+  --color-danger-fill: #d9535c;
+  --color-danger-soft: #f8bfc0;
+  --color-danger-ink: #2c0608;
+
+  --color-info: #79bbef;
+  --color-info-fill: #4e9bda;
+  --color-info-soft: #bfdff8;
+  --color-info-ink: #04192b;
+
+  /* Legacy token contract from plan.md §10, re-pointed at the palette above. */
+  --color-surface-bg: var(--color-canvas);
+  --color-surface-card: var(--color-surface);
+  --color-surface-border: var(--color-line);
+  --color-brand-primary: var(--color-brand);
+  --color-brand-hover: var(--color-brand-soft);
+  --color-brand-accent: var(--color-accent);
+  --color-surface-muted: var(--color-surface-sunken);
+  --color-surface-raised: var(--color-surface-raised);
+  --color-status-success: var(--color-success);
+  --color-status-warning: var(--color-accent);
+  --color-status-danger: var(--color-danger);
+  --color-status-info: var(--color-info);
+  --color-status-neutral: var(--color-ink-muted);
 
   /* Global layout metrics */
   --nav-bottom-height: 56px;
@@ -32,6 +157,7 @@
   /* Typography */
   --font-sans:
     'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', 'Menlo', 'Consolas', monospace;
 
   /* Motion */
@@ -103,32 +229,42 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  background-color: var(--color-canvas-deep);
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background-color: #0f172a;
-  color: #f8fafc;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
   font-family: var(--font-sans);
+  font-feature-settings: 'cv11', 'ss01';
   overscroll-behavior-y: none;
+}
+
+/* Headings are stamped in the display face; numerals stay in Inter. */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
 }
 
 /* Visible, high contrast focus ring for every interactive element. */
 :where(a, button, input, select, textarea, [tabindex]):focus-visible {
-  outline: 2px solid var(--color-emerald-400);
+  outline: 2px solid var(--color-brand);
   outline-offset: 2px;
   border-radius: 0.5rem;
 }
 
 ::selection {
-  background-color: color-mix(in oklab, var(--color-emerald-400) 35%, transparent);
-  color: #f8fafc;
+  background-color: color-mix(in oklab, var(--color-brand) 40%, transparent);
+  color: var(--color-ink);
 }
 
-/* Scrollbars tuned for the dark surface palette. */
+/* Scrollbars tuned for the warm graphite surfaces. */
 * {
-  scrollbar-color: #334155 transparent;
+  scrollbar-color: var(--color-line-strong) transparent;
   scrollbar-width: thin;
 }
 
@@ -142,14 +278,14 @@ body {
 }
 
 *::-webkit-scrollbar-thumb {
-  background-color: #334155;
+  background-color: var(--color-line);
   border-radius: 9999px;
   border: 2px solid transparent;
   background-clip: content-box;
 }
 
 *::-webkit-scrollbar-thumb:hover {
-  background-color: #475569;
+  background-color: var(--color-line-strong);
 }
 
 /* Screen-reader-only utility used across primitives. */

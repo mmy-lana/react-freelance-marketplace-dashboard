@@ -86,15 +86,15 @@ export function SellerDashboardView(): React.JSX.Element {
 
       <section
         data-testid="seller-progression"
-        className="rounded-2xl border border-slate-700/70 bg-slate-800/40 p-4 sm:p-5"
+        className="rounded-2xl border border-line/70 bg-surface/40 p-4 sm:p-5"
       >
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
-            <h2 className="flex items-center gap-2 text-base font-semibold text-white">
-              <Award aria-hidden="true" className="size-4 text-amber-400" />
+            <h2 className="flex items-center gap-2 text-base font-semibold text-ink">
+              <Award aria-hidden="true" className="size-4 text-accent" />
               Seller tier progression
             </h2>
-            <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-slate-400">
+            <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-ink-muted">
               <SellerLevelBadge level={currentUser.level} size="md" />
               {progression.nextLevelLabel ? (
                 <span>
@@ -107,10 +107,10 @@ export function SellerDashboardView(): React.JSX.Element {
           </div>
 
           <div className="text-right">
-            <p className="tabular text-2xl font-bold text-white" data-testid="progression-percent">
+            <p className="tabular text-2xl font-bold text-ink" data-testid="progression-percent">
               {progression.overallProgressPercent}%
             </p>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-ink-faint">
               {progression.unmetRequirementCount} requirement
               {progression.unmetRequirementCount === 1 ? '' : 's'} left
             </p>
@@ -123,16 +123,16 @@ export function SellerDashboardView(): React.JSX.Element {
           aria-valuemax={100}
           aria-valuenow={progression.overallProgressPercent}
           aria-label="Progress toward the next seller tier"
-          className="mt-4 h-2.5 w-full overflow-hidden rounded-full bg-slate-700/60"
+          className="mt-4 h-2.5 w-full overflow-hidden rounded-full bg-surface-raised/60"
         >
           <div
-            className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-emerald-300 transition-[width] duration-500"
+            className="h-full rounded-full bg-gradient-to-r from-brand to-brand-soft transition-[width] duration-500"
             style={{ width: `${progression.overallProgressPercent}%` }}
           />
         </div>
 
         {progression.qualification.requirements.length === 0 ? (
-          <p className="mt-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-200">
+          <p className="mt-4 rounded-xl border border-brand/30 bg-brand/10 px-3 py-2 text-sm text-brand-soft">
             You are a Top Rated seller. New perks are already applied to your account.
           </p>
         ) : (
@@ -143,8 +143,8 @@ export function SellerDashboardView(): React.JSX.Element {
               ))}
             </ul>
 
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-4">
-              <p className="text-xs text-slate-400">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
+              <p className="text-xs text-ink-muted">
                 Lifetime earnings {formatCentsToUsd(currentUser.totalEarnedCents)} ·{' '}
                 {currentUser.completedOrdersCount} completed orders
               </p>
@@ -162,8 +162,8 @@ export function SellerDashboardView(): React.JSX.Element {
         )}
       </section>
 
-      <section className="rounded-2xl border border-slate-700/70 bg-slate-800/40 p-4 sm:p-5">
-        <h2 className="text-base font-semibold text-white">Pipeline snapshot</h2>
+      <section className="rounded-2xl border border-line/70 bg-surface/40 p-4 sm:p-5">
+        <h2 className="text-base font-semibold text-ink">Pipeline snapshot</h2>
         <dl className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4" data-testid="pipeline-snapshot">
           {[
             { label: 'Orders in flight', value: String(activeOrders.length) },
@@ -171,15 +171,15 @@ export function SellerDashboardView(): React.JSX.Element {
             { label: 'Response rate', value: `${currentUser.responseRatePercent}%` },
             { label: 'Avg. response', value: `${currentUser.responseTimeHours}h` },
           ].map((stat) => (
-            <div key={stat.label} className="rounded-xl border border-slate-700/70 bg-slate-900/60 px-3 py-2.5">
-              <dt className="text-xs text-slate-500">{stat.label}</dt>
-              <dd className="tabular mt-1 text-lg font-semibold text-white">{stat.value}</dd>
+            <div key={stat.label} className="rounded-xl border border-line/70 bg-canvas/60 px-3 py-2.5">
+              <dt className="text-xs text-ink-faint">{stat.label}</dt>
+              <dd className="tabular mt-1 text-lg font-semibold text-ink">{stat.value}</dd>
             </div>
           ))}
         </dl>
       </section>
 
-      <section className="rounded-2xl border border-slate-700/70 bg-slate-800/40 p-4 sm:p-5">
+      <section className="rounded-2xl border border-line/70 bg-surface/40 p-4 sm:p-5">
         <OrderManagementQueue orders={sellerOrders} title="Active order workflow" />
       </section>
     </div>
@@ -210,28 +210,28 @@ function RequirementRow({ requirement }: { requirement: SellerQualificationRequi
       data-met={requirement.isMet ? 'true' : 'false'}
       className={cn(
         'rounded-xl border px-3 py-2.5',
-        requirement.isMet ? 'border-emerald-500/30 bg-emerald-500/5' : 'border-slate-700/70 bg-slate-900/50'
+        requirement.isMet ? 'border-success/30 bg-success/5' : 'border-line/70 bg-canvas/50'
       )}
     >
       <div className="flex items-center justify-between gap-2">
         <span className="flex min-w-0 items-center gap-2">
           {requirement.isMet ? (
-            <CheckCircle2 aria-hidden="true" className="size-4 shrink-0 text-emerald-400" />
+            <CheckCircle2 aria-hidden="true" className="size-4 shrink-0 text-success" />
           ) : (
-            <XCircle aria-hidden="true" className="size-4 shrink-0 text-slate-500" />
+            <XCircle aria-hidden="true" className="size-4 shrink-0 text-ink-faint" />
           )}
-          <span className="truncate text-sm text-slate-200">{requirement.label}</span>
+          <span className="truncate text-sm text-ink">{requirement.label}</span>
         </span>
         <Badge tone={requirement.isMet ? 'success' : 'neutral'} size="sm">
           {requirement.isMet ? 'Met' : `${percent}%`}
         </Badge>
       </div>
-      <p className="tabular mt-1.5 text-xs text-slate-500">
+      <p className="tabular mt-1.5 text-xs text-ink-faint">
         {currentLabel} of {targetLabel}
       </p>
-      <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-700/60">
+      <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-surface-raised/60">
         <div
-          className={cn('h-full rounded-full', requirement.isMet ? 'bg-emerald-400' : 'bg-amber-400')}
+          className={cn('h-full rounded-full', requirement.isMet ? 'bg-success' : 'bg-accent')}
           style={{ width: `${percent}%` }}
         />
       </div>

@@ -46,8 +46,8 @@ export function OrderCardItem({
       data-testid={`order-card-${order.id}`}
       data-order-status={order.status}
       className={cn(
-        'flex flex-col gap-3 rounded-2xl border border-slate-700/70 bg-slate-800/50 p-4 transition-colors',
-        order.status === 'revision' && 'border-rose-500/40',
+        'flex flex-col gap-3 rounded-2xl border border-line/70 bg-surface/50 p-4 transition-colors',
+        order.status === 'revision' && 'border-danger/40',
         className
       )}
     >
@@ -58,7 +58,7 @@ export function OrderCardItem({
             alt=""
             loading="lazy"
             decoding="async"
-            className="size-12 shrink-0 rounded-xl border border-slate-700 object-cover"
+            className="size-12 shrink-0 rounded-xl border border-line object-cover"
           />
           <div className="min-w-0 flex-1">
             <button
@@ -67,10 +67,10 @@ export function OrderCardItem({
               data-testid={`order-open-${order.id}`}
               className="block min-h-[44px] w-full min-w-0 text-left"
             >
-              <span className="tabular block text-[11px] font-semibold tracking-wide text-slate-400">
+              <span className="tabular block text-[11px] font-semibold tracking-wide text-ink-muted">
                 {order.orderNumber}
               </span>
-              <span className="line-clamp-2 block text-sm font-semibold text-white">{order.gigTitle}</span>
+              <span className="line-clamp-2 block text-sm font-semibold text-ink">{order.gigTitle}</span>
             </button>
           </div>
         </div>
@@ -96,30 +96,30 @@ export function OrderCardItem({
         ) : null}
       </div>
 
-      <div className="flex items-center justify-between gap-3 border-t border-slate-700/60 pt-3">
+      <div className="flex items-center justify-between gap-3 border-t border-line/60 pt-3">
         <div className="flex min-w-0 items-center gap-2">
           {isSellerView ? (
             <>
               <Avatar src={order.buyerAvatarUrl} name={order.buyerUsername} size="sm" presence="online" />
               <div className="min-w-0">
-                <p className="truncate text-xs text-slate-400">Buyer</p>
-                <p className="truncate text-sm font-medium text-slate-200">{order.buyerUsername}</p>
+                <p className="truncate text-xs text-ink-muted">Buyer</p>
+                <p className="truncate text-sm font-medium text-ink">{order.buyerUsername}</p>
               </div>
             </>
           ) : (
             <div className="min-w-0">
-              <p className="truncate text-xs text-slate-400">Seller</p>
-              <p className="truncate text-sm font-medium text-slate-200">
+              <p className="truncate text-xs text-ink-muted">Seller</p>
+              <p className="truncate text-sm font-medium text-ink">
                 {counterpartyName ?? 'Marketplace seller'}
               </p>
             </div>
           )}
         </div>
         <div className="shrink-0 text-right">
-          <p className="text-[11px] uppercase tracking-wide text-slate-500">
+          <p className="text-[11px] uppercase tracking-wide text-ink-faint">
             {isSellerView ? 'Order value' : 'You paid'}
           </p>
-          <p className="tabular text-base font-bold text-white">{formatCentsToUsd(order.amountCents)}</p>
+          <p className="tabular text-base font-bold text-ink">{formatCentsToUsd(order.amountCents)}</p>
         </div>
       </div>
 
@@ -129,7 +129,7 @@ export function OrderCardItem({
             type="button"
             onClick={() => onRequestRevision?.(order.id)}
             data-testid={`order-revision-${order.id}`}
-            className="inline-flex min-h-[48px] w-full items-center justify-center gap-1 rounded-xl border border-amber-500/40 px-4 text-sm font-semibold text-amber-200 transition-colors hover:bg-amber-500/10"
+            className="inline-flex min-h-[48px] w-full items-center justify-center gap-1 rounded-xl border border-accent/40 px-4 text-sm font-semibold text-accent-soft transition-colors hover:bg-accent/10"
           >
             <RefreshCcw aria-hidden="true" className="size-4" />
             Request revision
@@ -141,7 +141,7 @@ export function OrderCardItem({
             onClick={() => onTransition?.(order.id, transition.status)}
             data-testid={`order-action-${order.id}`}
             className={cn(
-              'inline-flex min-h-[48px] items-center justify-center gap-1 rounded-xl bg-emerald-500 px-4 text-sm font-semibold text-slate-950 transition-colors hover:bg-emerald-400',
+              'inline-flex min-h-[48px] items-center justify-center gap-1 rounded-xl bg-brand px-4 text-sm font-semibold text-brand-ink transition-colors hover:bg-brand',
               fullWidthAction && 'w-full'
             )}
           >
@@ -150,7 +150,7 @@ export function OrderCardItem({
           </button>
         ) : null}
         {!canTransition && !canRequestRevision ? (
-          <p className="rounded-xl bg-slate-900/60 px-4 py-3 text-center text-xs text-slate-500">
+          <p className="rounded-xl bg-canvas/60 px-4 py-3 text-center text-xs text-ink-faint">
             {ORDER_STATUS_TRANSITIONS[order.status].length === 0
               ? 'This order has reached a terminal state.'
               : 'No pending action for this order.'}

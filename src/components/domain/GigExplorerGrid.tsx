@@ -86,7 +86,7 @@ export function GigExplorerGrid({
                     type="button"
                     aria-label="Clear search query"
                     onClick={() => setFilters((previous) => ({ ...previous, searchQuery: '' }))}
-                    className="inline-flex size-11 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-800 hover:text-slate-100"
+                    className="inline-flex size-11 items-center justify-center rounded-lg text-ink-muted hover:bg-surface hover:text-ink"
                   >
                     <X aria-hidden="true" className="size-4" />
                   </button>
@@ -120,13 +120,13 @@ export function GigExplorerGrid({
             className={cn(
               'inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors',
               filters.category === 'All'
-                ? 'border-emerald-400 bg-emerald-500/15 text-emerald-300'
-                : 'border-slate-600 text-slate-300 hover:border-slate-500'
+                ? 'border-brand bg-brand/15 text-brand-soft'
+                : 'border-line-strong text-ink hover:border-line-strong'
             )}
           >
             <LayoutGrid aria-hidden="true" className="size-4" />
             All
-            <span className="tabular text-xs text-slate-400">{gigs.length}</span>
+            <span className="tabular text-xs text-ink-muted">{gigs.length}</span>
           </button>
 
           {GIG_CATEGORIES.map((category) => (
@@ -150,7 +150,7 @@ export function GigExplorerGrid({
             <button
               type="button"
               onClick={resetFilters}
-              className="inline-flex min-h-[44px] items-center rounded-lg px-2 text-xs font-medium text-slate-400 hover:text-slate-200"
+              className="inline-flex min-h-[44px] items-center rounded-lg px-2 text-xs font-medium text-ink-muted hover:text-ink"
             >
               Clear all
             </button>
@@ -163,14 +163,18 @@ export function GigExplorerGrid({
 
         <div className="min-w-0 flex-1">
           <div className="mb-3 flex items-center justify-between gap-3">
-            <p className="text-sm text-slate-400">
-              <span className="tabular font-semibold text-white" data-testid="explorer-result-count">
+            {/*
+              The count doubles as the heading for the results region, so the
+              document reads h1 → h2 → card h3 instead of skipping a level.
+            */}
+            <h2 className="text-sm font-medium text-ink-muted">
+              <span className="tabular font-semibold text-ink" data-testid="explorer-result-count">
                 {visibleGigs.length}
               </span>{' '}
               {visibleGigs.length === 1 ? 'gig' : 'gigs'} available
-            </p>
+            </h2>
             {selectedGigIds.length > 0 ? (
-              <p className="text-xs text-slate-400" data-testid="explorer-selection-count">
+              <p className="text-xs text-ink-muted" data-testid="explorer-selection-count">
                 {selectedGigIds.length} selected for comparison
               </p>
             ) : null}
@@ -181,11 +185,11 @@ export function GigExplorerGrid({
           ) : visibleGigs.length === 0 ? (
             <div
               data-testid="explorer-empty-state"
-              className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-slate-700 bg-slate-800/30 px-6 py-14 text-center"
+              className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-line bg-surface/30 px-6 py-14 text-center"
             >
-              <SearchX aria-hidden="true" className="size-10 text-slate-600" />
-              <h3 className="text-base font-semibold text-white">No gigs match these filters</h3>
-              <p className="max-w-sm text-sm text-slate-400">
+              <SearchX aria-hidden="true" className="size-10 text-ink-faint" />
+              <h3 className="text-base font-semibold text-ink">No gigs match these filters</h3>
+              <p className="max-w-sm text-sm text-ink-muted">
                 Try a broader search term, raise the budget ceiling or clear the seller tier restriction.
               </p>
               <Button variant="secondary" testId="explorer-reset-filters" onClick={resetFilters}>
@@ -226,8 +230,8 @@ export function GigExplorerGrid({
       />
 
       {isCreationOpen ? (
-        <div className="fixed inset-0 z-[72] flex justify-end bg-slate-950/80 backdrop-blur-sm" data-testid="gig-creation-overlay">
-          <div className="h-full w-full max-w-xl animate-sheet-enter overflow-hidden border-l border-slate-700 bg-slate-900">
+        <div className="fixed inset-0 z-[72] flex justify-end bg-canvas-deep/80 backdrop-blur-sm" data-testid="gig-creation-overlay">
+          <div className="h-full w-full max-w-xl animate-sheet-enter overflow-hidden border-l border-line bg-canvas">
             <GigCreationDrawer isOpen={isCreationOpen} onClose={() => setIsCreationOpen(false)} />
           </div>
         </div>
@@ -256,12 +260,12 @@ function CategoryPill({
       className={cn(
         'inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors',
         isActive
-          ? 'border-emerald-400 bg-emerald-500/15 text-emerald-300'
-          : 'border-slate-600 text-slate-300 hover:border-slate-500'
+          ? 'border-brand bg-brand/15 text-brand-soft'
+          : 'border-line-strong text-ink hover:border-line-strong'
       )}
     >
       {category}
-      <span className="tabular text-xs text-slate-400">{count}</span>
+      <span className="tabular text-xs text-ink-muted">{count}</span>
     </button>
   );
 }
